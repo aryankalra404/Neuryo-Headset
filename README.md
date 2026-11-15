@@ -36,6 +36,9 @@ The new design then shows up on the start page and in the switcher.
 
 AR is tested on v1 only. v3 and v4 show a **View in AR** button on headsets that support WebXR, but it has not been tested on the Quest yet. Try-on is v1 only.
 
+## On a realistic head (v7)
+https://aryankalra404.github.io/Neuryo-Headset/designs/v7/onhead/ (or **On a real head** on the v7 page): the v7 headset fitted to a realistic head that looks at you, turns as you move the mouse (or follows you through the camera), and opens in a VR/AR headset browser. **Headset** On/Off in the controls. How the fit is made: [tools/onhead/README.md](tools/onhead/README.md).
+
 ## Try it on (webcam or phone)
 v7: https://aryankalra404.github.io/Neuryo-Headset/designs/v7/tryon.html (or **Try it on** on the v7 page). v6: https://aryankalra404.github.io/Neuryo-Headset/designs/v6/tryon.html. v1: the link below.
 

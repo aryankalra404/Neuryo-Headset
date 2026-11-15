@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Neuryo v7 on a head</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0d0f; color: #b9b9be;
+               font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; touch-action: none; }
+  #stage.fixed { inset: auto; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+  #title { position: fixed; left: 16px; top: 14px; right: 16px; pointer-events: none;
+           font-size: 15px; letter-spacing: 0.01em; white-space: nowrap; overflow: hidden;
+           text-overflow: ellipsis; }
+  #title b { color: #ededf0; font-weight: 650; font-size: 17px; margin-right: 6px; }
+  #back { position: fixed; left: 16px; top: 42px; font-size: 12px; color: #c9c9ce; text-decoration: none;
+          padding: 5px 10px; border: 1px solid #2a2a30; border-radius: 7px; background: rgba(20, 20, 24, 0.72); }
+  #back:hover { background: rgba(255, 255, 255, 0.08); color: #f2f2f4; }
+  #status { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            font-size: 12px; color: #8a8a90; pointer-events: none; }
+  #controls { position: fixed; right: 16px; top: 48px; display: flex; flex-direction: column;
+              gap: 6px; width: 150px; }
+  #controls .group { display: flex; flex-direction: column; gap: 4px; padding: 8px;
+                     background: rgba(20, 20, 24, 0.72); border: 1px solid #2a2a30;
+                     border-radius: 10px; backdrop-filter: blur(6px); }
+  #controls .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em;
+                     color: #75757c; margin: 0 2px 2px; }
+  #controls button { font: inherit; font-size: 12px; color: #c9c9ce; background: transparent;
+                     border: 1px solid transparent; border-radius: 7px; padding: 6px 8px;
+                     text-align: left; cursor: pointer; }
+  #controls button:hover { background: rgba(255, 255, 255, 0.06); }
+  #controls button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.12);
+                                          border-color: #3a3a42; color: #f2f2f4; }
+  #cam { width: 100%; border-radius: 6px; transform: scaleX(-1); margin-top: 4px;
+         background: #000; }
+  #controls .note { font-size: 11px; color: #75757c; margin: 2px 2px 0; line-height: 1.35; }
+  #headset { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+             padding: 10px 16px; border: 1px solid #3a3a42; border-radius: 6px;
+             background: rgba(20, 20, 24, 0.72); color: #c9c9ce; font-size: 12px;
+             letter-spacing: 0.02em; white-space: nowrap; pointer-events: none; }
+  @media (max-width: 400px) { #title span { display: none; } }
+  @media (max-width: 640px) {
+    #title { font-size: 12px; } #title b { font-size: 15px; margin-right: 4px; }
+    #controls { top: auto; right: 12px; left: 12px; bottom: 66px; width: auto; flex-direction: row;
+                align-items: flex-start; }
+    #controls .group { flex: 1; }
+    #controls .note { display: none; }
+    #controls .note.show { display: block; }
+    #cam { max-height: 64px; object-fit: cover; }
+    #headset { bottom: 16px; font-size: 11px; }
+  }
+  body.shot #title, body.shot #controls, body.shot #headset,
+  body.shot #status, body.shot #XRButton, body.shot #back,
+  body.shot button { display: none !important; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="title"><b>Neuryo v7</b> <span>on a realistic head that looks back at you</span></div>
+<a id="back" href="../">← v7 3D model</a>
+<div id="status">loading…</div>
+<div id="controls">
+  <div class="group" role="group" aria-label="View">
+    <div class="label">View</div>
+    <button data-view="" aria-pressed="true">Face</button>
+    <button data-view="eyes" aria-pressed="false">Both eyes</button>
+    <button data-view="eye" aria-pressed="false">Eye close-up</button>
+  </div>
+  <div class="group" role="group" aria-label="Follow">
+    <div class="label">Follow</div>
+    <button data-follow="mouse" aria-pressed="true">Mouse</button>
+    <button data-follow="you" aria-pressed="false">You (camera)</button>
+    <button data-follow="off" aria-pressed="false">Off</button>
+    <video id="cam" playsinline muted hidden></video>
+    <div class="note" id="follow-note"></div>
+  </div>
+  <div class="group" role="group" aria-label="Headset">
+    <div class="label">Headset</div>
+    <button data-headset="on" aria-pressed="true">On</button>
+    <button data-headset="off" aria-pressed="false">Off</button>
+  </div>
+</div>
+<div id="headset" hidden>Open this link in a VR headset to see it in your room</div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
