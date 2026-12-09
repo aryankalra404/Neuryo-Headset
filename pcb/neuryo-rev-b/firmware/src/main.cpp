@@ -13,6 +13,7 @@
 #include <BLE2902.h>
 #include <esp_gap_ble_api.h>
 #include "soc/gpio_reg.h"
+#include "soc/gpio_sig_map.h"   // SIG_GPIO_OUT_IDX (256): simple GPIO output in the GPIO matrix
 
 ADS1299 ADS;
 
@@ -194,6 +195,13 @@ void loop() {
     } else if (!usb && !adsStarted) {
       Serial.println("USB removed: starting the ADS1299.");
       adsStart();
+    } else if (!usb && adsStarted && !adsRunning) {
+      // Self-review (9 Dec, F14): USB_SENSE was high for less than 20 ms (a glitch, or USB in and out quickly). The ISR
+      // has already released the lines and stopped the reads, so neither branch above would run and the ADS1299 would
+      // stay silent. Stop and start it again (the rails may have dipped, so a full start, not just the pins).
+      adsStop();
+      Serial.println("USB_SENSE glitch: restarting the ADS1299.");
+      adsStart();
     }
     updateStatus();
   }
@@ -299,11 +307,20 @@ void adsStop() {
 }
 
 // USB plugged in: the 2N7002 pulls AEN low and the ADS1299 rails collapse within milliseconds. Stop driving SCLK, MOSI
-// and CS at once (register write, safe in an ISR) so the ESP32 never back-powers the ADS1299 through its I/O diodes.
+// and CS at once (register writes, safe in an ISR) so the ESP32 never back-powers the ADS1299 through its I/O diodes.
+// Self-review (9 Dec, F13): clearing GPIO_ENABLE alone releases only CS, a plain GPIO. SCLK and MOSI are SPI peripheral
+// outputs routed through the GPIO matrix (pinMatrixOutAttach -> ROM gpio_matrix_out). GPIO_FUNCn_OEN_SEL resets to 0,
+// which takes the output enable from the peripheral, not from GPIO_ENABLE_REG. Selecting the simple-GPIO output (signal 256)
+// hands the output enable back to GPIO_ENABLE_REG, where it is already cleared. ESP-IDF's own gpio_ll_output_disable()
+// does the same two writes ("Ensure no other output signal is routed via GPIO matrix to this pin"). Enable bits first,
+// so the pad never outputs the GPIO_OUT level in between. SPI.end() in adsStop() later detaches the pins the normal way.
 void IRAM_ATTR usbSenseISR() {
   if ((REG_READ(GPIO_IN_REG) >> USB_SENSE_PIN) & 1) {   // register read: no flash access from the ISR
     adsRunning = false;
     REG_WRITE(GPIO_ENABLE_W1TC_REG, (1UL << SCK_PIN) | (1UL << MOSI_PIN) | (1UL << CS_PIN));
+    REG_WRITE(GPIO_FUNC0_OUT_SEL_CFG_REG + SCK_PIN * 4, SIG_GPIO_OUT_IDX);
+    REG_WRITE(GPIO_FUNC0_OUT_SEL_CFG_REG + MOSI_PIN * 4, SIG_GPIO_OUT_IDX);
+    REG_WRITE(GPIO_FUNC0_OUT_SEL_CFG_REG + CS_PIN * 4, SIG_GPIO_OUT_IDX);
   }
   usbEvent = true;
 }

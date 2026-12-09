@@ -18,7 +18,8 @@ NOTES = {
     'U6': 'Hand-solder (ASSEMBLY.md): castellations with an iron, then BAT+/BAT- through their plated holes from the back',
     'J1': 'Hand-solder; check the battery lead polarity against the "+" mark first (ASSEMBLY.md)',
     'J6': '1x4 header or leads soldered in', 'J7': '1x4 header or leads soldered in',
-    'JP1': 'Hand-solder if wanted', 'TP1': 'Hand-solder if wanted',
+    'JP1': 'Hand-solder if wanted; leave off for the v7 pod (flat wire link if it must be closed, pcb/README step 5)',
+    'TP1': 'Hand-solder if wanted; leave off for the v7 pod',
 }
 for n in range(10, 20):
     NOTES[f'J{n}'] = 'For the v6 pod leave off and solder each lead into its two holes (pcb/README step 5)'
