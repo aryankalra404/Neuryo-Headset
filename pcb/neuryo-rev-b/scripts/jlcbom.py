@@ -9,6 +9,7 @@ MPN and LCSC fields never reach the order. This reads the placed symbols of the
 
 4th pass: parts JLCPCB does not assemble (the XIAO, J1, the headers, JP1, TP1) go to bom-hand.csv next to it.
 5th pass: a part whose schematic has a "Reference MPN" field is an in-stock equivalent; its note names the reference part.
+Self-review (9 Dec): a "Fallback" field names the part to use if JLCPCB is short of the listed one; it goes in the note.
 """
 import csv
 import re
@@ -18,7 +19,8 @@ NOTES = {
     'U6': 'Hand-solder (ASSEMBLY.md): castellations with an iron, then BAT+/BAT- through their plated holes from the back',
     'J1': 'Hand-solder; check the battery lead polarity against the "+" mark first (ASSEMBLY.md)',
     'J6': '1x4 header or leads soldered in', 'J7': '1x4 header or leads soldered in',
-    'JP1': 'Hand-solder if wanted', 'TP1': 'Hand-solder if wanted',
+    'JP1': 'Hand-solder if wanted; leave off for the v7 pod (flat wire link if it must be closed, pcb/README step 5)',
+    'TP1': 'Hand-solder if wanted; leave off for the v7 pod',
 }
 for n in range(10, 20):
     NOTES[f'J{n}'] = 'For the v6 pod leave off and solder each lead into its two holes (pcb/README step 5)'
@@ -53,6 +55,9 @@ def main(sch, out):
         note = NOTES.get(ref, '')
         if p.get('Reference MPN') and not note:   # 5th pass: in-stock equivalent of an out-of-stock reference part
             note = 'In-stock equivalent (same value, tolerance, case) of the reference %s' % p['Reference MPN']
+        if p.get('Fallback'):   # self-review (9 Dec): part to use if JLCPCB is short of this one at order time
+            note = (note + '. ' if note else 'Reference part. ') + \
+                'If short at order time use %s (same value, tolerance, case)' % p['Fallback']
         key = (p.get('Value', ''), fp, p.get('MPN', ''), p.get('LCSC', ''), note)
         groups.setdefault(key, []).append(ref)
     natural = lambda r: (re.sub(r'\d', '', r), int(re.sub(r'\D', '', r) or 0))
