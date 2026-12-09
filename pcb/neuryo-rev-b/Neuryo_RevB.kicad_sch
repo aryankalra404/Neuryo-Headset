@@ -23398,7 +23398,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 231.14 0)
 			(hide yes)
 			(show_name no)
@@ -23553,7 +23553,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 231.14 0)
 			(hide yes)
 			(effects
@@ -23562,7 +23562,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 231.14 0)
 			(hide yes)
 			(effects
@@ -23797,7 +23797,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D5102BP500"
+		(property "MPN" "Yageo RT0603BRD0751KL"
 			(at 142.24 259.08 0)
 			(hide yes)
 			(effects
@@ -23806,7 +23806,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1700586"
+		(property "Reference MPN" "Vishay MCT06030D5102BP500"
 			(at 142.24 259.08 0)
 			(hide yes)
 			(effects
@@ -23815,7 +23815,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD0751KL (C861458)"
+		(property "LCSC" "C861458"
 			(at 142.24 259.08 0)
 			(hide yes)
 			(effects
@@ -25223,7 +25223,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -25378,7 +25378,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 180.34 0)
 			(hide yes)
 			(effects
@@ -25387,7 +25387,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 180.34 0)
 			(hide yes)
 			(effects
@@ -25478,7 +25478,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -25633,7 +25633,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 63.5 0)
 			(hide yes)
 			(effects
@@ -25642,7 +25642,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 63.5 0)
 			(hide yes)
 			(effects
@@ -26611,7 +26611,7 @@
 				)
 			)
 		)
-		(property "MPN" "Yageo CC0805KKX7R7BB475"
+		(property "MPN" "Samsung CL21B475KOFNNNE"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -26823,16 +26823,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C277499"
-			(at 327.66 93.98 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fallback" "Samsung CL21B475KOFNNNE (C107365)"
+		(property "LCSC" "C107365"
 			(at 327.66 93.98 0)
 			(hide yes)
 			(effects
@@ -29905,7 +29896,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -30060,7 +30051,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 165.1 0)
 			(hide yes)
 			(effects
@@ -30069,7 +30060,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 165.1 0)
 			(hide yes)
 			(effects
@@ -30382,7 +30373,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -30537,7 +30528,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 55.88 0)
 			(hide yes)
 			(effects
@@ -30546,7 +30537,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 55.88 0)
 			(hide yes)
 			(effects
@@ -33189,7 +33180,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 208.28 0)
 			(hide yes)
 			(show_name no)
@@ -33344,7 +33335,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 208.28 0)
 			(hide yes)
 			(effects
@@ -33353,7 +33344,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 208.28 0)
 			(hide yes)
 			(effects
@@ -35607,7 +35598,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030C1004FPW00"
+		(property "MPN" "UNI-ROYAL 0603WAF1004T5E"
 			(at 368.3 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -35750,7 +35741,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C2107808"
+		(property "Reference MPN" "Vishay MCT06030C1004FPW00"
 			(at 368.3 241.3 0)
 			(hide yes)
 			(effects
@@ -35759,7 +35750,7 @@
 				)
 			)
 		)
-		(property "Fallback" "UNI-ROYAL 0603WAF1004T5E (C22935, thick film)"
+		(property "LCSC" "C22935"
 			(at 368.3 241.3 0)
 			(hide yes)
 			(effects
@@ -36434,7 +36425,7 @@
 				)
 			)
 		)
-		(property "MPN" "Yageo CC0805KKX7R7BB475"
+		(property "MPN" "Samsung CL21B475KOFNNNE"
 			(at 254 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -36646,16 +36637,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C277499"
-			(at 254 63.5 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fallback" "Samsung CL21B475KOFNNNE (C107365)"
+		(property "LCSC" "C107365"
 			(at 254 63.5 0)
 			(hide yes)
 			(effects
@@ -36896,7 +36878,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 172.72 0)
 			(hide yes)
 			(show_name no)
@@ -37051,7 +37033,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 172.72 0)
 			(hide yes)
 			(effects
@@ -37060,7 +37042,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 172.72 0)
 			(hide yes)
 			(effects
@@ -37548,7 +37530,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -37703,7 +37685,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 129.54 0)
 			(hide yes)
 			(effects
@@ -37712,7 +37694,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 129.54 0)
 			(hide yes)
 			(effects
@@ -37802,7 +37784,7 @@
 				)
 			)
 		)
-		(property "MPN" "Yageo CC0805KKX7R7BB475"
+		(property "MPN" "Samsung CL21B475KOFNNNE"
 			(at 162.56 322.58 0)
 			(hide yes)
 			(show_name no)
@@ -38014,16 +37996,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C277499"
-			(at 162.56 322.58 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Fallback" "Samsung CL21B475KOFNNNE (C107365)"
+		(property "LCSC" "C107365"
 			(at 162.56 322.58 0)
 			(hide yes)
 			(effects
@@ -38551,7 +38524,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -38706,7 +38679,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 215.9 0)
 			(hide yes)
 			(effects
@@ -38715,7 +38688,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 215.9 0)
 			(hide yes)
 			(effects
@@ -41173,7 +41146,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -41328,7 +41301,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 266.7 0)
 			(hide yes)
 			(effects
@@ -41337,7 +41310,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 266.7 0)
 			(hide yes)
 			(effects
@@ -42707,7 +42680,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -42862,7 +42835,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 121.92 0)
 			(hide yes)
 			(effects
@@ -42871,7 +42844,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 121.92 0)
 			(hide yes)
 			(effects
@@ -46509,7 +46482,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D1303BP100"
+		(property "MPN" "Yageo RT0603BRD07130KL"
 			(at 355.6 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -46760,7 +46733,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1706338"
+		(property "Reference MPN" "Vishay MCT06030D1303BP100"
 			(at 355.6 35.56 0)
 			(hide yes)
 			(effects
@@ -46769,7 +46742,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD07130KL (C861109)"
+		(property "LCSC" "C861109"
 			(at 355.6 35.56 0)
 			(hide yes)
 			(effects
@@ -47142,7 +47115,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -47297,7 +47270,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 78.74 0)
 			(hide yes)
 			(effects
@@ -47306,7 +47279,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 78.74 0)
 			(hide yes)
 			(effects
@@ -48189,7 +48162,7 @@
 				)
 			)
 		)
-		(property "MPN" "Murata GRJ21BR61E106KE01L"
+		(property "MPN" "Samsung CL21A106KAYNNNE"
 			(at 459.74 63.5 0)
 			(hide yes)
 			(show_name no)
@@ -48212,7 +48185,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C668336"
+		(property "Reference MPN" "Murata GRJ21BR61E106KE01L"
 			(at 459.74 63.5 0)
 			(hide yes)
 			(effects
@@ -48221,7 +48194,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Samsung CL21A106KAYNNNE (C15850)"
+		(property "LCSC" "C15850"
 			(at 459.74 63.5 0)
 			(hide yes)
 			(effects
@@ -48614,7 +48587,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 114.3 0)
 			(hide yes)
 			(show_name no)
@@ -48769,7 +48742,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 114.3 0)
 			(hide yes)
 			(effects
@@ -48778,7 +48751,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 114.3 0)
 			(hide yes)
 			(effects
@@ -48869,7 +48842,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -49024,7 +48997,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 223.52 0)
 			(hide yes)
 			(effects
@@ -49033,7 +49006,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 223.52 0)
 			(hide yes)
 			(effects
@@ -51422,7 +51395,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 157.48 0)
 			(hide yes)
 			(show_name no)
@@ -51577,7 +51550,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 157.48 0)
 			(hide yes)
 			(effects
@@ -51586,7 +51559,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 157.48 0)
 			(hide yes)
 			(effects
@@ -51677,7 +51650,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -51832,7 +51805,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 71.12 0)
 			(hide yes)
 			(effects
@@ -51841,7 +51814,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 71.12 0)
 			(hide yes)
 			(effects
@@ -52228,7 +52201,7 @@
 				)
 			)
 		)
-		(property "MPN" "Murata GRJ21BR61E106KE01L"
+		(property "MPN" "Samsung CL21A106KAYNNNE"
 			(at 373.38 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -52251,7 +52224,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C668336"
+		(property "Reference MPN" "Murata GRJ21BR61E106KE01L"
 			(at 373.38 215.9 0)
 			(hide yes)
 			(effects
@@ -52260,7 +52233,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Samsung CL21A106KAYNNNE (C15850)"
+		(property "LCSC" "C15850"
 			(at 373.38 215.9 0)
 			(hide yes)
 			(effects
@@ -52425,7 +52398,7 @@
 				)
 			)
 		)
-		(property "MPN" "Vishay MCT06030D2201BP500"
+		(property "MPN" "Yageo RT0603BRD072K2L"
 			(at 142.24 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -52580,7 +52553,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C1702497"
+		(property "Reference MPN" "Vishay MCT06030D2201BP500"
 			(at 142.24 106.68 0)
 			(hide yes)
 			(effects
@@ -52589,7 +52562,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Yageo RT0603BRD072K2L (C861295)"
+		(property "LCSC" "C861295"
 			(at 142.24 106.68 0)
 			(hide yes)
 			(effects
@@ -53122,7 +53095,7 @@
 				)
 			)
 		)
-		(property "MPN" "Murata GRM1885C2A152JA01D"
+		(property "MPN" "Murata GRM1885C1H152JA01D"
 			(at 381 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -53457,7 +53430,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "LCSC" "C710906"
+		(property "Reference MPN" "Murata GRM1885C2A152JA01D"
 			(at 381 246.38 0)
 			(hide yes)
 			(effects
@@ -53466,7 +53439,7 @@
 				)
 			)
 		)
-		(property "Fallback" "Murata GRM1885C1H152JA01D (C162204, 50 V)"
+		(property "LCSC" "C162204"
 			(at 381 246.38 0)
 			(hide yes)
 			(effects

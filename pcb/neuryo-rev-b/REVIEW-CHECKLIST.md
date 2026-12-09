@@ -12,10 +12,10 @@ Nothing has been ordered. The planned professor review is not going to happen; t
 
 ERC, DRC with schematic parity and the netlist export were rerun with kicad-cli 10.0.8, and both firmware environments were rebuilt.
 
-**Changed** ([CHANGES.md, self-review](CHANGES.md#self-review-9-dec-2026)). No copper, footprint, value or connection changed; the netlist is identical to the 5th pass.
+**Changed** ([CHANGES.md, self-review](CHANGES.md#self-review-9-dec-2026)): the firmware only. The schematic, the board and the BOM are the 5th-pass files.
 - **F13, a real firmware error.** The USB interrupt did not release SCLK and MOSI. They are SPI-peripheral outputs routed through the GPIO matrix, so clearing their output-enable bits had no effect. They stayed driven into the unpowered ADS1299 for about 20 ms on every plug-in. It now selects the plain-GPIO output first, as ESP-IDF's own `gpio_ll_output_disable()` does.
 - **F14.** The ADS1299 now restarts after a USB_SENSE pulse shorter than 20 ms. Before, it stayed silent.
-- **BOM.** The seven reference parts the owner's JLCPCB quote matched are back in place, with the 5th-pass equivalents as fallbacks. C2/C3/C49 are now Yageo CC0805KKX7R7BB475 (C277499).
+- **BOM, unchanged.** The 5th-pass parts stand, and all of them were in stock on 9 Dec. The JLCPCB test quote was made from the reference MPNs, so it picked the reference parts for R1, R9, R10, R11–R27 and C9/C33. JLCPCB has 0 of those Vishay resistors and only 6 of the Murata capacitor. For C2/C3/C49 it picked a Yageo equivalent. **Re-quote by uploading `bom-jlc.csv`, which carries the LCSC numbers** (CHANGES S1).
 - **C50, needs your action.** The quote matched C50 to **C171819, a 10 nF part**. The BOM keeps the correct 100 nF C14663. **Fix that line in the JLCPCB quote.**
 
 **What remains.**
@@ -25,7 +25,7 @@ ERC, DRC with schematic parity and the netlist export were rerun with kicad-cli 
 
 **Go / no-go: GO to order once the ADS1299 price is acceptable**, on these conditions:
 1. Correct C50 in the JLCPCB quote to C14663 (100 nF).
-2. In the cart, check stock for the reference parts (R1, R9, R10, R11–R27, C9/C33, C14); use the `Fallback` in the BOM note for any that are short.
+2. Re-quote from `bom-jlc.csv` (not from MPNs) and check in the cart that every line is in stock (all were on 9 Dec).
 3. Go through the placement preview, D6 first (section 9).
 4. Do the paper-fit print (section 9) before paying.
 
@@ -120,10 +120,10 @@ Legend:
 - [ ] **Open (order time). Stock and price.** All on JLCPCB "Extended":
   - ADS1299IPAGR C476817: $206.85 pre-order at JLCPCB against TI's $90.77; waiting for the price to come down.
   - LM27762DSSR C473398, TPS7A2033PDBVR C2862740, TPD4E1B06DCKR C840093: part pages re-checked 9 Dec (MPN and package).
-  - Stock is not shown on the pages; read it in the JLCPCB cart.
+  - Stock of the parts the quote disagreed on, read on the JLCPCB part pages on 9 Dec, is in CHANGES S1. Read the rest in the cart.
 - [x] **Settled. Order from [bom-jlc.csv](review/fab-draft-do-not-order/bom-jlc.csv)**, 97 parts in 31 lines, every line with an MPN and an LCSC number.
-  - Updated 9 Dec from the owner's JLCPCB quote (CHANGES S1–S3). The reference parts are back for R1, R9, R10, R11–R27, C9/C33 and C14, each with a `Fallback` in the note for short stock.
-  - C2/C3/C49 are Yageo C277499; the reference Murata has no JLCPCB match.
+  - Unchanged from the 5th pass; checked 9 Dec against the owner's JLCPCB quote (CHANGES S1–S2). Quote from this file, not from MPNs. A quote made from MPNs picks the out-of-stock reference parts for R1, R9, R10, R11–R27 and C9/C33, and a Yageo part for C2/C3/C49.
+  - C2/C3/C49 are Samsung C107365 (313,760 in stock on 9 Dec). The reference Murata has no JLCPCB part.
   - **The quote's C50 = C171819 is wrong** (TDK 10 nF). Use C14663.
   - Use the order folder [review/order-draft-do-not-order/](review/order-draft-do-not-order/) (same bom-jlc.csv). The XIAO, J1, the headers, JP1 and TP1 are hand-soldered ([bom-hand.csv](review/order-draft-do-not-order/bom-hand.csv)).
   - The quote showed JLCPCB adding edge rails (77 × 70 mm panel); snap them off by hand.
@@ -186,7 +186,7 @@ Legend:
   - **Measure:** on the assembled board, on battery with no USB, the Q1 gate (R37) to GND. **Pass:** below 0.5 V (2N7002 VGS(th) is at least 1 V), and AEN ≥ 0.9 × VIN.
 - [ ] **Needs hardware (before paying). Paper fit.** Print the top layer 1:1 (`review/layers.pdf`, F.Cu page, scale 100 %). **Pass:** the printed 77.0 mm outline measures 77.0 ± 0.3 mm, and the XIAO, the JST-PH socket and the PCM12 switch each sit on their pads with no overlap.
 - [ ] **Open (order time). JLCPCB placement preview.** Follow [ASSEMBLY.md](ASSEMBLY.md), **D6 first**: its cathode must be on the VBAT pad (72.29, 22.30); reversed, it shorts the battery. Then U4, U1, U3, D1–D5, Q1, R45. Tick "Confirm Parts Placement".
-- [ ] **Open (order time). JLCPCB stock.** Read it in the cart. The tightest lines are R11–R27 (17 per board, Vishay C1702497 now; fallback Yageo C861295) and the restored reference parts. Use the BOM note's fallback for any that are short.
+- [ ] **Open (order time). JLCPCB stock.** Read it in the cart. On 9 Dec the tightest was R1 (Yageo C861109, 1,143 in stock). R11–R27 (Yageo C861295) had 64,248. If the cart shows the Vishay resistors or the Murata C9/C33 capacitor, the quote was made from the reference MPNs. Re-quote from `bom-jlc.csv`.
 - [x] **Settled, recommendation. J1 hole vs C49 courtyard. Accept it.**
   - J1 pin 2's hole reaches 0.05 mm into C49's bottom courtyard.
   - C49's pad is 0.44 mm from the hole, and both are on VBAT, so a solder bridge from hand-soldering J1 would join two copper areas of the same net.

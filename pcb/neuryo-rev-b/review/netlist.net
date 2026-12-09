@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/aryankalra/Desktop/Neuryo-Headset/.claude/worktrees/rev-b-self-review-89e035/pcb/neuryo-rev-b/Neuryo_RevB.kicad_sch")
-		(date "2026-12-09T09:47:42")
+		(source "/Users/aryankalra/Downloads/pcb-work/p3/Neuryo_RevB.kicad_sch")
+		(date "2026-11-11T01:09:44")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "DRAWNBY") "Xavier Asghar")
@@ -283,7 +283,7 @@
 			(description "Multilayer Ceramic Capacitors MLCC - SMD/SMT 0805 4.7uF 10%, 16VDC,  X7R 15%")
 			(fields
 				(field
-					(name "MPN") "Yageo CC0805KKX7R7BB475")
+					(name "MPN") "Samsung CL21B475KOFNNNE")
 				(field
 					(name "CASE/PACKAGE") "0805")
 				(field
@@ -319,9 +319,7 @@
 				(field
 					(name "Reference MPN") "Murata GCJ21BR71C475KA01K")
 				(field
-					(name "LCSC") "C277499")
-				(field
-					(name "Fallback") "Samsung CL21B475KOFNNNE (C107365)")
+					(name "LCSC") "C107365")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-GCJ21B-0_3-IPC_A")
 				(field
@@ -337,7 +335,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Yageo CC0805KKX7R7BB475")
+				(value "Samsung CL21B475KOFNNNE")
 			)
 			(property
 				(name "CASE/PACKAGE")
@@ -409,11 +407,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C277499")
-			)
-			(property
-				(name "Fallback")
-				(value "Samsung CL21B475KOFNNNE (C107365)")
+				(value "C107365")
 			)
 			(property
 				(name "Sheetname")
@@ -453,7 +447,7 @@
 			(description "Multilayer Ceramic Capacitors MLCC - SMD/SMT 0805 4.7uF 10%, 16VDC,  X7R 15%")
 			(fields
 				(field
-					(name "MPN") "Yageo CC0805KKX7R7BB475")
+					(name "MPN") "Samsung CL21B475KOFNNNE")
 				(field
 					(name "CASE/PACKAGE") "0805")
 				(field
@@ -489,9 +483,7 @@
 				(field
 					(name "Reference MPN") "Murata GCJ21BR71C475KA01K")
 				(field
-					(name "LCSC") "C277499")
-				(field
-					(name "Fallback") "Samsung CL21B475KOFNNNE (C107365)")
+					(name "LCSC") "C107365")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-GCJ21B-0_3-IPC_A")
 				(field
@@ -507,7 +499,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Yageo CC0805KKX7R7BB475")
+				(value "Samsung CL21B475KOFNNNE")
 			)
 			(property
 				(name "CASE/PACKAGE")
@@ -579,11 +571,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C277499")
-			)
-			(property
-				(name "Fallback")
-				(value "Samsung CL21B475KOFNNNE (C107365)")
+				(value "C107365")
 			)
 			(property
 				(name "Sheetname")
@@ -975,13 +963,13 @@
 			(description "CAP CER MLCC")
 			(fields
 				(field
-					(name "MPN") "Murata GRJ21BR61E106KE01L")
+					(name "MPN") "Samsung CL21A106KAYNNNE")
 				(field
 					(name "ROHS COMPLIANT") "Yes")
 				(field
-					(name "LCSC") "C668336")
+					(name "Reference MPN") "Murata GRJ21BR61E106KE01L")
 				(field
-					(name "Fallback") "Samsung CL21A106KAYNNNE (C15850)")
+					(name "LCSC") "C15850")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-GRJ21B-0_3-0_2-MFG")
 				(field
@@ -997,19 +985,19 @@
 			)
 			(property
 				(name "MPN")
-				(value "Murata GRJ21BR61E106KE01L")
+				(value "Samsung CL21A106KAYNNNE")
 			)
 			(property
 				(name "ROHS COMPLIANT")
 				(value "Yes")
 			)
 			(property
-				(name "LCSC")
-				(value "C668336")
+				(name "Reference MPN")
+				(value "Murata GRJ21BR61E106KE01L")
 			)
 			(property
-				(name "Fallback")
-				(value "Samsung CL21A106KAYNNNE (C15850)")
+				(name "LCSC")
+				(value "C15850")
 			)
 			(property
 				(name "Sheetname")
@@ -1279,7 +1267,7 @@
 			(description "CAP CER 1500PF 100V NP0 0603")
 			(fields
 				(field
-					(name "MPN") "Murata GRM1885C2A152JA01D")
+					(name "MPN") "Murata GRM1885C1H152JA01D")
 				(field
 					(name "MANUFACTURER PART NUMBER") "C0603C152J1GACTU")
 				(field
@@ -1335,9 +1323,9 @@
 				(field
 					(name "ROHS") "TRUE")
 				(field
-					(name "LCSC") "C710906")
+					(name "Reference MPN") "Murata GRM1885C2A152JA01D")
 				(field
-					(name "Fallback") "Murata GRM1885C1H152JA01D (C162204, 50 V)")
+					(name "LCSC") "C162204")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-C0603C-CF-MFG")
 				(field
@@ -1353,7 +1341,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Murata GRM1885C2A152JA01D")
+				(value "Murata GRM1885C1H152JA01D")
 			)
 			(property
 				(name "MANUFACTURER PART NUMBER")
@@ -1464,12 +1452,12 @@
 				(value "TRUE")
 			)
 			(property
-				(name "LCSC")
-				(value "C710906")
+				(name "Reference MPN")
+				(value "Murata GRM1885C2A152JA01D")
 			)
 			(property
-				(name "Fallback")
-				(value "Murata GRM1885C1H152JA01D (C162204, 50 V)")
+				(name "LCSC")
+				(value "C162204")
 			)
 			(property
 				(name "Sheetname")
@@ -5499,13 +5487,13 @@
 			(description "CAP CER MLCC")
 			(fields
 				(field
-					(name "MPN") "Murata GRJ21BR61E106KE01L")
+					(name "MPN") "Samsung CL21A106KAYNNNE")
 				(field
 					(name "ROHS COMPLIANT") "Yes")
 				(field
-					(name "LCSC") "C668336")
+					(name "Reference MPN") "Murata GRJ21BR61E106KE01L")
 				(field
-					(name "Fallback") "Samsung CL21A106KAYNNNE (C15850)")
+					(name "LCSC") "C15850")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-GRJ21B-0_3-0_2-MFG")
 				(field
@@ -5521,19 +5509,19 @@
 			)
 			(property
 				(name "MPN")
-				(value "Murata GRJ21BR61E106KE01L")
+				(value "Samsung CL21A106KAYNNNE")
 			)
 			(property
 				(name "ROHS COMPLIANT")
 				(value "Yes")
 			)
 			(property
-				(name "LCSC")
-				(value "C668336")
+				(name "Reference MPN")
+				(value "Murata GRJ21BR61E106KE01L")
 			)
 			(property
-				(name "Fallback")
-				(value "Samsung CL21A106KAYNNNE (C15850)")
+				(name "LCSC")
+				(value "C15850")
 			)
 			(property
 				(name "Sheetname")
@@ -7875,7 +7863,7 @@
 			(description "Multilayer Ceramic Capacitors MLCC - SMD/SMT 0805 4.7uF 10%, 16VDC,  X7R 15%")
 			(fields
 				(field
-					(name "MPN") "Yageo CC0805KKX7R7BB475")
+					(name "MPN") "Samsung CL21B475KOFNNNE")
 				(field
 					(name "CASE/PACKAGE") "0805")
 				(field
@@ -7911,9 +7899,7 @@
 				(field
 					(name "Reference MPN") "Murata GCJ21BR71C475KA01K")
 				(field
-					(name "LCSC") "C277499")
-				(field
-					(name "Fallback") "Samsung CL21B475KOFNNNE (C107365)")
+					(name "LCSC") "C107365")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-GCJ21B-0_3-IPC_A")
 				(field
@@ -7929,7 +7915,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Yageo CC0805KKX7R7BB475")
+				(value "Samsung CL21B475KOFNNNE")
 			)
 			(property
 				(name "CASE/PACKAGE")
@@ -8001,11 +7987,7 @@
 			)
 			(property
 				(name "LCSC")
-				(value "C277499")
-			)
-			(property
-				(name "Fallback")
-				(value "Samsung CL21B475KOFNNNE (C107365)")
+				(value "C107365")
 			)
 			(property
 				(name "Sheetname")
@@ -10936,7 +10918,7 @@
 			(description "RES SMD 130K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D1303BP100")
+					(name "MPN") "Yageo RT0603BRD07130KL")
 				(field
 					(name "VOLTAGE RATING (DC)") "50V")
 				(field
@@ -10978,9 +10960,9 @@
 				(field
 					(name "LENGTH") "0.061inch")
 				(field
-					(name "LCSC") "C1706338")
+					(name "Reference MPN") "Vishay MCT06030D1303BP100")
 				(field
-					(name "Fallback") "Yageo RT0603BRD07130KL (C861109)")
+					(name "LCSC") "C861109")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_B")
 				(field
@@ -10996,7 +10978,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D1303BP100")
+				(value "Yageo RT0603BRD07130KL")
 			)
 			(property
 				(name "VOLTAGE RATING (DC)")
@@ -11079,12 +11061,12 @@
 				(value "0.061inch")
 			)
 			(property
-				(name "LCSC")
-				(value "C1706338")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D1303BP100")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD07130KL (C861109)")
+				(name "LCSC")
+				(value "C861109")
 			)
 			(property
 				(name "Sheetname")
@@ -11772,7 +11754,7 @@
 			(description "RES SMD 1M OHM 1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030C1004FPW00")
+					(name "MPN") "UNI-ROYAL 0603WAF1004T5E")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -11796,9 +11778,9 @@
 				(field
 					(name "DEPTH") "0.85mm")
 				(field
-					(name "LCSC") "C2107808")
+					(name "Reference MPN") "Vishay MCT06030C1004FPW00")
 				(field
-					(name "Fallback") "UNI-ROYAL 0603WAF1004T5E (C22935, thick film)")
+					(name "LCSC") "C22935")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-MFG")
 				(field
@@ -11814,7 +11796,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030C1004FPW00")
+				(value "UNI-ROYAL 0603WAF1004T5E")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -11861,12 +11843,12 @@
 				(value "0.85mm")
 			)
 			(property
-				(name "LCSC")
-				(value "C2107808")
+				(name "Reference MPN")
+				(value "Vishay MCT06030C1004FPW00")
 			)
 			(property
-				(name "Fallback")
-				(value "UNI-ROYAL 0603WAF1004T5E (C22935, thick film)")
+				(name "LCSC")
+				(value "C22935")
 			)
 			(property
 				(name "Sheetname")
@@ -11930,11 +11912,11 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "MPN") "Vishay MCT06030D5102BP500")
+					(name "MPN") "Yageo RT0603BRD0751KL")
 				(field
-					(name "LCSC") "C1700586")
+					(name "Reference MPN") "Vishay MCT06030D5102BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD0751KL (C861458)")
+					(name "LCSC") "C861458")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -11998,15 +11980,15 @@
 			)
 			(property
 				(name "MPN")
+				(value "Yageo RT0603BRD0751KL")
+			)
+			(property
+				(name "Reference MPN")
 				(value "Vishay MCT06030D5102BP500")
 			)
 			(property
 				(name "LCSC")
-				(value "C1700586")
-			)
-			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD0751KL (C861458)")
+				(value "C861458")
 			)
 			(property
 				(name "Sheetname")
@@ -12046,7 +12028,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12072,9 +12054,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12090,7 +12072,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12141,12 +12123,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12186,7 +12168,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12212,9 +12194,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12230,7 +12212,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12281,12 +12263,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12326,7 +12308,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12352,9 +12334,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12370,7 +12352,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12421,12 +12403,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12466,7 +12448,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12492,9 +12474,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12510,7 +12492,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12561,12 +12543,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12606,7 +12588,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12632,9 +12614,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12650,7 +12632,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12701,12 +12683,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12746,7 +12728,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12772,9 +12754,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12790,7 +12772,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12841,12 +12823,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -12886,7 +12868,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -12912,9 +12894,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -12930,7 +12912,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -12981,12 +12963,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13026,7 +13008,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13052,9 +13034,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13070,7 +13052,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13121,12 +13103,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13166,7 +13148,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13192,9 +13174,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13210,7 +13192,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13261,12 +13243,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13306,7 +13288,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13332,9 +13314,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13350,7 +13332,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13401,12 +13383,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13446,7 +13428,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13472,9 +13454,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13490,7 +13472,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13541,12 +13523,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13586,7 +13568,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13612,9 +13594,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13630,7 +13612,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13681,12 +13663,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13726,7 +13708,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13752,9 +13734,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13770,7 +13752,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13821,12 +13803,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -13866,7 +13848,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -13892,9 +13874,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -13910,7 +13892,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -13961,12 +13943,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -14006,7 +13988,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -14032,9 +14014,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -14050,7 +14032,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -14101,12 +14083,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -14146,7 +14128,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -14172,9 +14154,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -14190,7 +14172,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -14241,12 +14223,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
@@ -14286,7 +14268,7 @@
 			(description "RES SMD 2.2K OHM 0.1% 0603 thin film (Vishay MCT0603)")
 			(fields
 				(field
-					(name "MPN") "Vishay MCT06030D2201BP500")
+					(name "MPN") "Yageo RT0603BRD072K2L")
 				(field
 					(name "MILITARY STANDARD") "Not")
 				(field
@@ -14312,9 +14294,9 @@
 				(field
 					(name "CASE/PACKAGE") "0603")
 				(field
-					(name "LCSC") "C1702497")
+					(name "Reference MPN") "Vishay MCT06030D2201BP500")
 				(field
-					(name "Fallback") "Yageo RT0603BRD072K2L (C861295)")
+					(name "LCSC") "C861295")
 				(field
 					(name "Footprint") "Low_Cost_EEG-import-fps:FP-MCT0603-IPC_A")
 				(field
@@ -14330,7 +14312,7 @@
 			)
 			(property
 				(name "MPN")
-				(value "Vishay MCT06030D2201BP500")
+				(value "Yageo RT0603BRD072K2L")
 			)
 			(property
 				(name "MILITARY STANDARD")
@@ -14381,12 +14363,12 @@
 				(value "0603")
 			)
 			(property
-				(name "LCSC")
-				(value "C1702497")
+				(name "Reference MPN")
+				(value "Vishay MCT06030D2201BP500")
 			)
 			(property
-				(name "Fallback")
-				(value "Yageo RT0603BRD072K2L (C861295)")
+				(name "LCSC")
+				(value "C861295")
 			)
 			(property
 				(name "Sheetname")
