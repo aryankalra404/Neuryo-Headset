@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Neuryo Headset v7.2</title>
+<title>Neuryo Headset v7.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
@@ -253,7 +253,7 @@ input[type=range].fit { width: 100%; accent-color: var(--ink); margin: 6px 0 0; 
 <div id="loading">Loading model…</div>
 
 <header class="top">
-  <div class="brand"><b>Neuryo v7.2<i id="midChip" hidden style="font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;background:#f3e3c4;color:#5a4314;font-size:12px;font-weight:500;vertical-align:2px">Forehead-only configuration (option, not decided)</i></b><span>v7.2 · 11 Nov · one continuous head ring with the pods riding on it, chamfered flat-faced pods, nasion gauge, fixed Fz, Pz size setting, folded tail, reworked hair pod · no Cz · nothing printed yet</span></div>
+  <div class="brand"><b>Neuryo v7.3<i id="midChip" hidden style="font-style:normal;margin-left:8px;padding:1px 8px;border-radius:999px;background:#f3e3c4;color:#5a4314;font-size:12px;font-weight:500;vertical-align:2px">Forehead-only configuration (option, not decided)</i></b><span>v7.3 · 12 Dec · shown as the 4-channel Rev B build (Pz and M2 off; menu: Rev B build) · v7.2 · 11 Nov · one continuous head ring with the pods riding on it, chamfered flat-faced pods, nasion gauge, fixed Fz, Pz size setting, folded tail, reworked hair pod · no Cz · nothing printed yet</span></div>
   <div class="toggles">
     <div class="seg" id="headSeg" role="group" aria-label="Head"><span class="k">Head</span><button data-h="solid" class="on" id="h-solid">Solid</button><button data-h="ghost" id="h-ghost">Ghost</button><button data-h="off" id="h-off">Hidden</button></div>
     <div class="menuwrap">
@@ -268,6 +268,7 @@ input[type=range].fit { width: 100%; accent-color: var(--ink); margin: 6px 0 0; 
         <button class="mi" id="chTg" aria-pressed="false"><i></i>Channel numbers<kbd>N</kbd></button>
         <button class="mi" id="gridTg" aria-pressed="false"><i></i>All 77 10-10 sites</button>
         <button class="mi" id="midTg" aria-pressed="true" title="v7.1: an option to test, not a decision"><i></i>Midline module</button>
+        <button class="mi" id="revbTg" aria-pressed="true" title="v7.3: the 4-channel Rev B board (ADS1299-4) as it is built: no Pz pod, no M2 pad, eye lead into J15. Off: the 8-channel design kept for Rev C"><i></i>Rev B build (4 ch)</button>
         <div class="mh">Colour parts by</div>
         <button class="mi" id="confTg" aria-pressed="false"><i></i>How sure the plan is<kbd>C</kbd></button>
         <button class="mi" id="cleanTg" aria-pressed="false"><i></i>Single-use vs reusable<kbd>U</kbd></button>
@@ -1811,7 +1812,8 @@ const STRIP_TAB = off(surf(40, (HS('Fpz').el + HS('Fp1').el) / 2), 0.9);
 W([off(SITE.Fp1, 4), off(surf(26, HS('Fp1').el + 1), 3), STRIP_TAB, TEMPLE_SOCKET, ...STRIP_TAIL, BL(-34, -27, 3), PAD('J18', 2)], '#f2a65a', 'fp');
 W([off(SITE.Fp2, 4), off(SITE.Fpz, 4.5), off(SITE.Fp1, 4.5), STRIP_TAB, TEMPLE_SOCKET, ...STRIP_TAIL, BL(-34, -27, 3), PAD('J17', 2)], '#f7d070', 'fp');
 W([off(SITE.Fpz, 4), off(SITE.Fp1, 4.2), STRIP_TAB, TEMPLE_SOCKET, ...STRIP_TAIL, BL(-34, -27, 3), PAD('J10', 1)], '#2fa772', 'fpz');   // bias, through the strip's tail
-W([off(SITE.EOG, 3.5), off(surf(EOGs.az + 8, EOGs.el + 3), 4), off(surf(46, 12), 4.5), TEMPLE_SOCKET, ...STRIP_TAIL, BL(-34, -27, 3), PAD('J13', 2)], '#9ad17a', 'eog');
+{ const EOG_RUN = [off(SITE.EOG, 3.5), off(surf(EOGs.az + 8, EOGs.el + 3), 4), off(surf(46, 12), 4.5), TEMPLE_SOCKET, ...STRIP_TAIL, BL(-34, -27, 3)];   // v7.3: J15 (ch 4) on the 4-channel Rev B, J13 (ch 6) on the 8-channel design
+  W([...EOG_RUN, PAD('J15', 2)], '#9ad17a', 'eog').userData.revb = true; W([...EOG_RUN, PAD('J13', 2)], '#9ad17a', 'eog').userData.ch8 = true; }
 wires.visible = false;
 // the two midline cables, outside the frame, for the normal view (hidden when the full wiring layer shows)
 for (const [pts, key, col] of [[FZ_CABLE, 'fz', 0x7cc6fe], [PZ_CABLE, 'pz', 0xb69cff]]) OUT_LEADS.push(lead(pts, key, col, 0.6));
@@ -1853,9 +1855,9 @@ label('Fp1', '', '#e8913a', off(SITE.Fp1, 26), SITE.Fp1.n); labels.at(-1).vis = 
 label('Fp2', '', '#e8913a', off(SITE.Fp2, 26), SITE.Fp2.n); labels.at(-1).vis = () => STRIP.visible;
 label('Eye (VEOG)', '', '#5fa83f', off(SITE.EOG, 16), SITE.EOG.n); labels.at(-1).vis = () => eogPad.g.visible;
 label('Fz', '', '#2f8fd8', off(SFZ, 44), SFZ.n); labels.at(-1).midline = true;
-label('Pz', '', '#2f8fd8', off(SITE.Pz, 44), SITE.Pz.n); labels.at(-1).midline = true;
+label('Pz', '', '#2f8fd8', off(SITE.Pz, 44), SITE.Pz.n); labels.at(-1).midline = true; labels.at(-1).revbHide = true;
 label('Reference (M1)', '', '#8a939b', off(SITE.M1, 18), SITE.M1.n); labels.at(-1).vis = () => m1Pad.g.visible;
-label('M2', '', '#a8977a', off(SITE.M2, 18), SITE.M2.n); labels.at(-1).vis = () => m2Pad.g.visible;
+label('M2', '', '#a8977a', off(SITE.M2, 18), SITE.M2.n); labels.at(-1).vis = () => m2Pad.g.visible; labels.at(-1).revbHide = true;
 for (const S of ECG_AT) { label('ECG · test only', '', '#e0524a', off(S, 16), S.n); labels[labels.length - 1].test = true; }
 V2SITES.forEach((S, i) => { label(i ? 'v2 TP10' : 'v2 reference (TP9)', '', '#d84f4f', off(S, 14), S.n); labels[labels.length - 1].v2 = true; });
 label('Bias', '', '#2fa772', off(SITE.Fpz, 30), SITE.Fpz.n); labels.at(-1).vis = () => STRIP.visible;
@@ -1886,7 +1888,7 @@ const partLabels = [
 for (const [t, c, src] of partLabels) { label(t, '', c, null, t === 'Battery' ? FB.n : F0.n, 'part'); labels[labels.length - 1].src = src; }
 
 // ---------- state & UI ----------
-const state = { midline: true, head: 'solid', xray: false, elec: false, dims: false, iso: null, view: 'front', labels: true, explode: 0, exT: 0, sel: null, test: false, conf: false, v2: false, measure: false, wireHL: null, grid: false, fab: 'off', fabc: 'sage', shell: 'porcelain', circ: 540, ch: false, clean: false };
+const state = { midline: true, revb: true, head: 'solid', xray: false, elec: false, dims: false, iso: null, view: 'front', labels: true, explode: 0, exT: 0, sel: null, test: false, conf: false, v2: false, measure: false, wireHL: null, grid: false, fab: 'off', fabc: 'sage', shell: 'porcelain', circ: 540, ch: false, clean: false };
 const ELEC = new Set(['pcb', 'ads', 'esp', 'imu', 'power', 'prot', 'usb', 'ppg', 'batt']);
 
 function setHead(mode) {
@@ -1997,6 +1999,7 @@ function specOf(k) {
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 function goPart(k) { if (!k) return; if (parts[k].test && !state.test) setTest(true);
   if (k === 'crown' && state.midline !== false) setMidline(false); else if (['fz', 'pz', 'strap'].includes(k) && state.midline === false) setMidline(true);   // v7.1 (M5)
+  if (['pz', 'm2'].includes(k) && state.revb !== false) setRevB(false);   // v7.3: Pz and M2 are only on the 8-channel design
   select(k, true); }
 { const host = document.getElementById('tab-build');
   host.appendChild(el('p', 'note', 'Everything needed to build the prototype: what to buy, what plugs in where, and what to test first. Tap a row to see the part on the model.'));
@@ -2006,8 +2009,8 @@ function goPart(k) { if (!k) return; if (parts[k].test && !state.test) setTest(t
   host.appendChild(el('p', 'note', 'The 29 Oct budget with the v4 changes. Current prices and order: the Neuryo v6 prototype buy plan (docs/buy-plan). v7 additions are listed as “to quote” (docs/v7.md, Buy-plan delta); prices not re-read.'));
   host.lastChild.style.margin = '0 10px 4px';
   const BOM = [
-    ['ADS1299IPAGR, 8-ch EEG chip', '×2', '11,879', 'LCSC C476817, fitted by JLCPCB · 2 boards. 12 Dec: Rev B fits the 4-channel ADS1299-4PAGR instead (C2651574, $38.11 each)', 'ads'],
-    ['JLCPCB 4-layer PCB + assembly', '×1', '~10,000', 'Get the quote before ordering from abroad', 'pcb'],
+    ['ADS1299-4PAGR, 4-ch EEG chip', '×2', '7,419', 'LCSC C2651574, $38.11 each at JLCPCB (489 in stock, 12 Dec), fitted by JLCPCB · 2 boards. Was the 8-channel ADS1299IPAGR (C476817, $206.56 on 12 Dec)', 'ads'],
+    ['JLCPCB 4-layer PCB + assembly', '×1', '~18,700', 'Without the EEG chips: about $180–200 for 5 boards, 2 assembled on both sides (12 Dec estimate from JLCPCB’s price page: setup, stencil, fixtures, feeders, parts, shipping); duty extra. Get the quote before ordering', 'pcb'],
     ['FRI TDE-205 snap leads, 10-pack', '×1', '4,745', 'Fz, Pz, M1, M2, eye + 2 ECG; the strip uses one 3-way connector (2 spare)', null],
     ['Midline band print + 2 carriages', '×2', 'quote', 'PETG on the VIT printer for fit tests (PA12 for Study 1); TPU tail', 'strap'],
     ['Snap leads for the MVP forehead pads', '×3', 'quote', 'Fp1, Fpz, Fp2 on separate pads until the custom strip exists (the 10-pack above is full)', 'fp'],
@@ -2392,6 +2395,11 @@ function setMidline(on) {
   if (!on && ['fz', 'pz', 'strap'].includes(state.sel)) select(null);
   setFit(state.circ, state.ni); syncHash(); }
 document.getElementById('midTg').addEventListener('click', () => setMidline(!state.midline));
+function setRevB(on) {   // v7.3: on = the 4-channel Rev B board as built; off = the 8-channel design (Pz, M2) kept for Rev C
+  state.revb = on; document.getElementById('revbTg').setAttribute('aria-pressed', on);
+  if (on && ['pz', 'm2'].includes(state.sel)) select(null);
+  syncHash(); }
+document.getElementById('revbTg').addEventListener('click', () => setRevB(!state.revb));
 function setElec(on) {
   state.elec = on; const b = document.getElementById('elecTg'); b.setAttribute('aria-pressed', on); syncHash();
   if (on) { state._headBefore = state.head; setHead('off'); } else if (state._headBefore) { setHead(state._headBefore); state._headBefore = null; }
@@ -2762,9 +2770,10 @@ const bExtra = [];
 // incoming leads (stubs) so students see what goes where: electrode leads from the front edge into the - holes, M1 into REF, bias into
 // BIAS, ECG into 8+ and 8-; the earlobe clip into J6; the battery plug into J1 at the back edge
 const LEADS = [
-  ['Bias (Fpz)', '#2fa772', [[-46, 18, 2.2], [-27.5, 18, 2.2]]], ['ECG +', '#e0524a', [[-46, 14.6, 2.2], [-27.5, 14, 2.2]]], ['ECG −', '#7a2b27', [[-46, 13.4, 2.6], [-24.96, 14, 2.6]]],
-  ['Eye (VEOG)', '#5fa83f', [[-46, 6, 2.6], [-24.96, 6, 2.6]]], ['M2', '#a8977a', [[-46, 2, 2.6], [-24.96, 2, 2.6]]],
-  ['Pz', '#8b6cf0', [[-46, -2, 2.6], [-24.96, -2, 2.6]]], ['Fz', '#2f8fd8', [[-46, -6, 2.6], [-24.96, -6, 2.6]]], ['Fp2', '#e8913a', [[-46, -10, 2.6], [-24.96, -10, 2.6]]],
+  // v7.3: Rev B as built (4-channel ADS1299-4): eye on ch 4 (J15, the hole Pz had), channels 5 to 8 (J11-J14) empty. The 8-channel stubs
+  // (ECG on 8+/8-, eye on 6 at y 6, M2 on 5 at y 2, Pz on 4) are in git tag rev-b-8ch
+  ['Bias (Fpz)', '#2fa772', [[-46, 18, 2.2], [-27.5, 18, 2.2]]],
+  ['Eye (VEOG)', '#5fa83f', [[-46, -2, 2.6], [-24.96, -2, 2.6]]], ['Fz', '#2f8fd8', [[-46, -6, 2.6], [-24.96, -6, 2.6]]], ['Fp2', '#e8913a', [[-46, -10, 2.6], [-24.96, -10, 2.6]]],
   ['Fp1', '#e8913a', [[-46, -14, 2.6], [-24.96, -14, 2.6]]], ['M1 (ref)', '#8a939b', [[-46, -18, 2.2], [-27.5, -18, 2.2]]],
   ['Earlobe clip', '#2b2f33', [[15, -40, 4], [15, -27, 4], [15.5, 8, 6.5], [19.8, 16.6, 2.4]]],
   ['Battery +', '#e0524a', [[52, 0.1, 3.2], [38.5, 0.1, 3.2]]], ['Battery −', '#222428', [[52, -1.9, 3.2], [38.5, -1.9, 3.2]]],
@@ -2809,9 +2818,9 @@ const BSTEPS = [
     focus: [], zones: true, cam: [L(0, -74, 122), L(0, 0, 0)],
     co: [['Analog front end (copied)', P_(-14, 14, 4.2), -30, -120], ['Digital + power end (new)', P_(28, 8, 4.2), -30, -150], ['77 × 50 mm', P_(36, -24, 0.8), -40, 70]] },
   { title: 'Where the wires go in', src: 'Rev B channel map (pcb/README): electrodes on the N inputs, M1 on SRB2 through REF, bias to Fpz. Leads soldered into the holes (pcb/README step 5).', parts: ['Snap leads (cut, soldered in)'],
-    text: 'Electrode leads are soldered straight into the column of holes on the front edge; the 2.54 mm headers are left off because they would stand 8.4 mm. Each channel has a + and a − hole, and the electrode goes in the − hole. From the top: BIAS (the Fpz pad), channels 8 to 5 (empty: Rev B’s 4-channel ADS1299-4 does not have them), then channel 4 (the eye pad), Fz, Fp2 and Fp1, and REF (the M1 reference) at the bottom. The drawing still shows the 8-channel wiring (ECG on 8, 7 empty, eye on 6, M2 on 5, Pz on 4). The earlobe clip’s 4 wires go into J6, the motion sensor’s into J7. The battery plugs into J1 on the back edge.',
+    text: 'Electrode leads are soldered straight into the column of holes on the front edge; the 2.54 mm headers are left off because they would stand 8.4 mm. Each channel has a + and a − hole, and the electrode goes in the − hole. From the top: BIAS (the Fpz pad), channels 8 to 5 (empty: Rev B’s 4-channel ADS1299-4 does not have them), then channel 4 (the eye pad), Fz, Fp2 and Fp1, and REF (the M1 reference) at the bottom. The drawing shows Rev B as built (v7.3); the 8-channel board had ECG on 8, 7 empty, eye on 6, M2 on 5 and Pz on 4. The earlobe clip’s 4 wires go into J6, the motion sensor’s into J7. The battery plugs into J1 on the back edge.',
     focus: ['conn', 'fpz', 'ecg'], cam: [L(-8, -72, 118), L(-6, 0, 0)],
-    co: [['BIAS · Fpz', P_(-27.5, 18, 3), -120, -40], ['8+ 8− · ECG (test kit)', P_(-26.2, 14, 3), -150, -10], ['Channels 7 to 1 · − holes', P_(-24.96, -2, 3), -150, 20], ['REF · M1', P_(-27.5, -18, 3), -120, 50], ['J6 earlobe · J7 motion', P_(21.3, 16.6, 3), 60, -60], ['J1 · battery', P_(36, -0.9, 5), 80, 40]] },
+    co: [['BIAS · Fpz', P_(-27.5, 18, 3), -120, -40], ['Channels 8 to 5 · empty on Rev B', P_(-26.2, 8, 3), -150, -10], ['Channels 4 to 1 · − holes (eye, Fz, Fp2, Fp1)', P_(-24.96, -8, 3), -150, 20], ['REF · M1', P_(-27.5, -18, 3), -120, 50], ['J6 earlobe · J7 motion', P_(21.3, 16.6, 3), 60, -60], ['J1 · battery', P_(36, -0.9, 5), 80, 40]] },
   { title: 'Protect every input', src: 'As in Low-Cost-EEG (X. Asghar, GPL-3.0): TPD4E1B06 ESD diodes D1–D5 at the inputs, then 2.2 kΩ (R11–R27, 0.1 % thin film) with 1 nF C0G (C15–C31, on the bottom) on every line.', parts: ['ESD diodes', '2.2 kΩ resistors', '1 nF C0G capacitors'],
     text: 'Right behind the holes, an ESD diode clamps spikes, like a static shock (red), to ground before they reach the EEG chip. Then a 2.2 kΩ resistor and a 1 nF capacitor on the underside filter out radio-frequency noise the chip would otherwise fold into the EEG. Normal EEG passes straight through.',
     focus: ['prot'], flows: ['spike'], flash: true, cam: [L(-18, -46, 84), L(-18, 0, 0)],
@@ -3145,10 +3154,14 @@ function frame(now) {
   for (const o of MIDLINE) { if (!midOn) o.visible = false; else if (!state.iso && !MANAGED_SET.has(o)) o.visible = true; }
   CROWN.visible = !midOn && !state.elec;
   if (sess.active) sessApply();
+  const revb = state.revb !== false;   // v7.3: the 4-channel Rev B build has no Pz pod and no M2 pad (MANAGED restores them when off)
+  if (revb && !state.iso) { pzPod.g.visible = false; m2Pad.g.visible = false; }
   gridG.visible = !!state.grid && !state.iso && state.explode < 0.05;
   wires.visible = !!(state.xray || state.elec) && state.explode < 0.03 && !skin && !state.iso;
   if (!state.iso && !sess.active) for (const l of OUT_LEADS) l.visible = !wires.visible && (midOn || !['fz', 'pz'].includes(l.userData.part));   // one continuous cable per sensor, never two overlapping
   for (const m of wires.children) if (m.userData.wkey === 'fz' || m.userData.wkey === 'pz') m.visible = midOn;
+  if (revb && !state.iso) for (const l of OUT_LEADS) if (l.userData.part === 'pz' || l.userData.part === 'm2') l.visible = false;   // v7.3
+  for (const m of wires.children) { const k = m.userData.wkey; if (k === 'pz') m.visible = midOn && !revb; else if (k === 'm2') m.visible = !revb; else if (m.userData.revb) m.visible = revb; else if (m.userData.ch8) m.visible = !revb; }
   dims.visible = !!state.dims && state.explode < 0.05 && !state.elec; dims.children[2].visible = state.xray;
   for (const m of wires.children) { const on = state.wireHL && m.userData.wkey === state.wireHL, dim = state.wireHL && !on;
     m.material.emissive.set(on ? 0x2f8fd8 : 0x000000); m.material.emissiveIntensity = on ? 0.5 + 0.3 * Math.sin(now / 200) : 1; m.material.transparent = !!dim; m.material.opacity = dim ? 0.25 : 1; }
@@ -3165,6 +3178,7 @@ function frame(now) {
     if (skin && (L.normal === SFZ.n || L.normal === SITE.Pz.n || L.normal === SITE.M1.n || L.normal === SITE.M2.n || L.normal === FB.n || L.normal === FD.n)) show = false;
     if (L.test && !state.test) show = false;
     if (L.midline && !midOn) show = false;
+    if (L.revbHide && state.revb !== false) show = false;   // v7.3
     if (L.v2 && !state.v2) show = false;
     if (L.test2 && !(state.test && INS.heart === 'both')) show = false;
     if (L.strip && INS.fore !== 'strip') show = false;
@@ -3358,7 +3372,7 @@ function stateString() {
   if (state.test) { q.set('mode', 'test'); if (INS.fore !== 'strip') q.set('fore', INS.fore); if (INS.hair !== 'semi') q.set('hair', INS.hair); if (INS.heart !== 'ear') q.set('heart', INS.heart); }
   if (state.circ !== 540) q.set('size', state.circ); if (state.ni !== 324) q.set('ni', state.ni); if (state.fab !== 'off') q.set('cover', state.fab); if (state.fabc !== 'sage') q.set('fabric', state.fabc); if (state.shell !== 'porcelain') q.set('shell', state.shell);
   if (state.head !== 'solid') q.set('head', state.head);
-  const ov = []; if (state.xray) ov.push('xray'); if (state.elec) ov.push('elec'); if (state.dims) ov.push('sizes'); if (state.conf) ov.push('conf'); if (state.v2) ov.push('v2'); if (state.grid) ov.push('grid'); if (state.ch) ov.push('ch'); if (state.clean) ov.push('clean'); if (!state.labels) ov.push('nolabels'); if (state.midline === false) ov.push('nomidline');
+  const ov = []; if (state.xray) ov.push('xray'); if (state.elec) ov.push('elec'); if (state.dims) ov.push('sizes'); if (state.conf) ov.push('conf'); if (state.v2) ov.push('v2'); if (state.grid) ov.push('grid'); if (state.ch) ov.push('ch'); if (state.clean) ov.push('clean'); if (!state.labels) ov.push('nolabels'); if (state.midline === false) ov.push('nomidline'); if (state.revb === false) ov.push('ch8');
   if (ov.length) q.set('show', ov.join(','));
   return q.toString().replace(/%2C/g, ',');
 }
@@ -3389,7 +3403,7 @@ function applyState(str) {
   if (q.get('size')) setCirc(+q.get('size')); if (q.get('ni')) setNI(+q.get('ni')); if (q.get('cover')) setFab(q.get('cover')); if (q.get('fabric')) setFabColor(q.get('fabric')); if (q.get('shell')) setShell(q.get('shell'));
   if (show.includes('ch')) setCh(true); if (show.includes('clean')) setClean(true);
   if (show.includes('xray')) setXray(true); if (show.includes('elec')) setElec(true); if (show.includes('sizes')) setDims(true);
-  if (show.includes('conf')) setConf(true); if (show.includes('v2')) setV2(true); if (show.includes('grid')) setGrid(true); if (show.includes('nolabels')) setLabels(false); if (show.includes('nomidline')) setMidline(false);
+  if (show.includes('conf')) setConf(true); if (show.includes('v2')) setV2(true); if (show.includes('grid')) setGrid(true); if (show.includes('nolabels')) setLabels(false); if (show.includes('nomidline')) setMidline(false); if (show.includes('ch8')) setRevB(false);
   const k = q.get('part'), v = q.get('view');
   if (v && VIEWS[v]) setView(v);
   if (k && parts[k]) select(k, !v);
