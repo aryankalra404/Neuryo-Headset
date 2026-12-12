@@ -37285,7 +37285,7 @@
 				)
 			)
 		)
-		(property "Value" "ADS1299IPAGR"
+		(property "Value" "ADS1299-4PAGR"
 			(at 1.42306 8.73508 0)
 			(unlocked yes)
 			(layer "F.SilkS")
@@ -37320,7 +37320,7 @@
 				)
 			)
 		)
-		(property "MPN" "Texas Instruments ADS1299IPAGR"
+		(property "MPN" "Texas Instruments ADS1299-4PAGR"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -37332,7 +37332,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C476817"
+		(property "LCSC" "C2651574"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

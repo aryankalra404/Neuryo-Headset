@@ -9,6 +9,7 @@ MPN and LCSC fields never reach the order. This reads the placed symbols of the
 
 4th pass: parts JLCPCB does not assemble (the XIAO, J1, the headers, JP1, TP1) go to bom-hand.csv next to it.
 5th pass: a part whose schematic has a "Reference MPN" field is an in-stock equivalent; its note names the reference part.
+6th pass: header notes for the 4-channel ADS1299-4 (J11-J14 unused).
 """
 import csv
 import re
@@ -21,8 +22,11 @@ NOTES = {
     'JP1': 'Hand-solder if wanted; leave off for the v7 pod (flat wire link if it must be closed, pcb/README step 5)',
     'TP1': 'Hand-solder if wanted; leave off for the v7 pod',
 }
-for n in range(10, 20):
-    NOTES[f'J{n}'] = 'For the v6 pod leave off and solder each lead into its two holes (pcb/README step 5)'
+# 6th pass (12 Dec, ADS1299-4): J10 (BIAS), J15-J18 (ch 4-1) and J19 (REF) are used; J11-J14 (ch 8-5) are not
+for n in (10, 15, 16, 17, 18, 19):
+    NOTES[f'J{n}'] = 'Bench board: fit the header. Pod board: leave off and solder each lead into its two holes (ASSEMBLY.md)'
+for n in (11, 12, 13, 14):
+    NOTES[f'J{n}'] = 'Leave off on both boards and connect nothing: ch 8-5, unused inputs on the ADS1299-4 (ASSEMBLY.md)'
 for r in ('R28', 'R29', 'R30', 'R31', 'R32', 'R33', 'R34', 'R35'):
     NOTES[r] = 'JLCPCB Basic equivalent (10k 1% 0603 thick film) of the reference Yageo AC0603FR-7W10KL'
 # 4th pass: not assembled by JLCPCB (hand-soldered or left off); listed in bom-hand.csv instead of bom-jlc.csv
