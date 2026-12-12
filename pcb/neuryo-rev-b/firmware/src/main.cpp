@@ -3,6 +3,14 @@
 // Software/Firmware_Platformio_Project/src/main.cpp). BLE service, characteristic, packet format (28 bytes:
 // counter + 3 status + 8 x 3 channel bytes) and batching (8 packets per notify) are unchanged.
 // What changes and why is in ../README.md.
+//
+// Channel map (6th pass, 12 Dec 2026, docs/channel-decision.md). Electrodes on the N inputs, M1 reference on SRB2
+// (J19 REF), bias to Fpz (J10):
+//   ADS_CHANNELS = 4 (default; ADS1299-4PAGR):  ch1 Fp1 (J18), ch2 Fp2 (J17), ch3 Fz (J16), ch4 eye/VEOG (J15).
+//     Pz, M2 and ECG are not wired. The BLE packet still carries 8 channels: ch5-8 are sent as zeros.
+//     J11-J14 (ch8-ch5) must have nothing connected: the -4 has no CH5SET-CH8SET to switch those inputs off.
+//   ADS_CHANNELS = 8 (env xiao_esp32s3_8ch; ADS1299IPAGR, history, git tag rev-b-8ch):
+//     ch1 Fp1, ch2 Fp2, ch3 Fz, ch4 Pz, ch5 M2, ch6 eye, ch7 free, ch8 ECG (SRB2 open, differential).
 
 #include <Arduino.h>
 #include <ADS1299.h>
@@ -34,6 +42,10 @@ ADS1299 ADS;
 static_assert(D10 == ADS_RESET_PIN, "XIAO D10 must be GPIO9 (rev B 4th pass pin map)");
 // START has no GPIO: pulled down (R36 10k), START command used. PWDN pulled up (10k).
 #define NO_PIN        -1
+
+// 6th pass: ADS_CHANNELS comes from ADS1299.h (default 4, ADS1299-4PAGR; -D ADS_CHANNELS=8 in env xiao_esp32s3_8ch).
+// Low 5 bits of the ID register this build accepts: 0x1C for the ADS1299-4, 0x1E for the ADS1299.
+#define ADS_ID_LOW5 (ADS_CHANNELS == 4 ? 0x1C : 0x1E)
 
 // Bench build (env xiao_esp32s3_bench, -D BENCH_NO_INTERLOCK): USB_SENSE is ignored and the ADS1299 starts on USB,
 // for a bench board with Q1 removed (inputs shorted or on a signal generator). Never on a person.
@@ -71,7 +83,7 @@ volatile bool triggerRecordMode = false;
 volatile bool adsRunning = false;          // ADS1299 powered, configured and converting (cleared by the USB ISR at once)
 bool adsStarted = false;                   // 5th pass: adsStart() succeeded and adsStop() has not run since (SPI is begun)
 volatile bool usbEvent = false;            // USB_SENSE changed
-uint8_t adsId = 0;                         // last ID register read (0x3E expected; 0 = not read yet)
+uint8_t adsId = 0;                         // last ID register read (low 5 bits 0x1C on the ADS1299-4, 0x1E on the ADS1299; 0 = not read yet)
 String i2cFound = "none";
 
 // --------------------------------------------------------------------------------------------------------------------------------------
@@ -176,7 +188,7 @@ void loop() {
   //  1. USB in: Q1 pulls AEN low and the ADS1299 rails collapse. usbSenseISR() clears adsRunning and the output
   //     enables of SCLK, MOSI and CS in the same instant, and sets usbEvent.
   //  2. DRDY interrupts that still arrive are ignored (dataReadyISR checks adsRunning); a read already in progress
-  //     (27 bytes at 2 MHz, about 0.2 ms) finishes long before step 3.
+  //     (15 bytes on the ADS1299-4, 27 on the ADS1299, at 2 MHz: at most about 0.2 ms) finishes long before step 3.
   //  3. loop(), 20 ms later: USB_SENSE is high and adsStarted is still true, so adsStop() runs: DRDY interrupt
   //     detached, ADS.release() calls SPI.end() and sets SCLK, MOSI, CS as inputs, queue emptied, adsStarted false.
   //  4. USB out: the ISR sees USB_SENSE low and only sets usbEvent; the analog rails come back up.
@@ -235,13 +247,14 @@ void loop() {
 
 // --------------------------------------------------------------------------------------------------------------------------------------
 // ADS1299 bring-up. Register values follow upstream except where rev B's reference wiring differs:
-//  - reference electrode (M1) on SRB2 through R27/C31, so MISC1.SRB1 = 0 and CHnSET.SRB2 = 1 on channels 1-7
-//  - electrodes on the N inputs of channels 1-7 (as on the OpenBCI Cyton); channel 8 differential (ECG), SRB2 open
+//  - reference electrode (M1) on SRB2 through R27/C31, so MISC1.SRB1 = 0 and CHnSET.SRB2 = 1 on every head channel
+//  - electrodes on the N inputs (as on the OpenBCI Cyton). ADS_CHANNELS 4: channels 1-4, all on SRB2 (the -4 has no
+//    CH5SET-CH8SET). ADS_CHANNELS 8: channels 1-7 on SRB2, channel 8 differential (ECG), SRB2 open
 //  - bias and lead-off sensing moved from the P to the N inputs to match
 //  - START by command (START pin held low by R36, as the datasheet requires when using the command)
 //  - RESET: hardware pulse on D10 (open-drain), then the RESET command as before
 // Returns false, with adsRunning and adsStarted false and the SPI lines released (SPI ended), if the ID register does
-// not read as an ADS1299.
+// not read as the chip this build is for (ADS_CHANNELS).
 bool adsStart() {
   ADS.setup(DRDY_PIN, CS_PIN, SCK_PIN, MISO_PIN, MOSI_PIN, NO_PIN, NO_PIN);   // waits tPOR, then RESET command
   adsHardwareReset();
@@ -250,8 +263,14 @@ bool adsStart() {
   ADS.SDATAC();                     // Stop continuous data mode to allow register configuration
   adsId = ADS.RREG(ID);
   Serial.printf("ADS1299 ID = 0x%02X\n", adsId);
-  if ((adsId & 0x1F) != 0x1E) {      // ADS1299-8 reads 0x3E (OpenBCI Cyton library checks the same register); upstream does not check
-    Serial.println("ADS1299 not answering: check DVDD/AVDD and the SPI lines. Not started.");
+  // ID (SBAS499C Table 12): bit 4 = 1, DEV_ID (bits 3:2) = 11, NU_CH (bits 1:0) = 00 for 4 channels, 10 for 8. The
+  // ADS1299 reads 0x3E (OpenBCI Cyton library checks the same register); upstream does not check.
+  if ((adsId & 0x1F) != ADS_ID_LOW5) {
+    if ((adsId & 0x1F) == 0x1C || (adsId & 0x1F) == 0x1E)
+      Serial.printf("ADS1299 has %d channels, this build is for %d (ADS_CHANNELS): build the other env. Not started.\n",
+                    (adsId & 0x1F) == 0x1C ? 4 : 8, ADS_CHANNELS);
+    else
+      Serial.println("ADS1299 not answering: check DVDD/AVDD and the SPI lines. Not started.");
     adsRunning = false;
     ADS.release();
     return false;
@@ -269,6 +288,17 @@ bool adsStart() {
 
   ADS.WREG(MISC1, 0b00000000);      // SRB1 open (upstream: 0b00100100, SRB1 to all N inputs)
   ADS.WREG(BIAS_SENSP, 0b00000000);
+#if ADS_CHANNELS == 4
+  ADS.WREG(BIAS_SENSN, 0b00001111); // bias derived from the electrode (N) inputs of channels 1-4
+
+  ADS.WREG(LOFF, 0b00000100);       // as upstream
+  ADS.WREG(LOFF_SENSP, 0b00000001); // ch1 P = SRB2 = reference electrode only (no ECG channel)
+  ADS.WREG(LOFF_SENSN, 0b00001111); // every electrode input (channels 1-4)
+
+  // CH5SET-CH8SET do not exist on the ADS1299-4. For an ECG bench session on one of ch 1-4, clear SRB2 (bit 3) on
+  // that channel only (docs/channel-decision.md section 3).
+  for (int i = CH1SET; i <= CH4SET; i++) ADS.WREG(i, 0b01101000);  // gain 24, SRB2 closed, normal input
+#else
   ADS.WREG(BIAS_SENSN, 0b01111111); // bias derived from the electrode (N) inputs of channels 1-7
 
   ADS.WREG(LOFF, 0b00000100);       // as upstream
@@ -277,6 +307,7 @@ bool adsStart() {
 
   for (int i = CH1SET; i <= CH7SET; i++) ADS.WREG(i, 0b01101000);  // gain 24, SRB2 closed, normal input
   ADS.WREG(CH8SET, 0b01100000);                                      // gain 24, SRB2 open: differential (ECG)
+#endif
 
   attachInterrupt(digitalPinToInterrupt(DRDY_PIN), dataReadyISR, FALLING);
   adsStarted = true;

@@ -219,9 +219,9 @@ void ADS1299::updateData(){
     digitalWrite(CS_PIN, LOW);
     delayMicroseconds(tSDECODE);
 
-    long output[9];
+    long output[1 + ADS_CHANNELS];
     long dataPacket;
-    for(int i = 0; i<9; i++){
+    for(int i = 0; i < 1 + ADS_CHANNELS; i++){
         dataPacket = 0;
         for(int j = 0; j<3; j++){
             byte dataByte = SPI.transfer(0x00);
@@ -250,15 +250,20 @@ void ADS1299::updateDataPacket(uint8_t *dataPacket){
     digitalWrite(CS_PIN, LOW);
     delayMicroseconds(tSDECODE);
 
-    // Read all 27 bytes (3 status + 24 channel)
-    for(int i = 1; i <= 27; i++){ 
+    // Read the frame: 3 status bytes + 3 per channel (6th pass: 15 bytes on the ADS1299-4, 27 on the ADS1299)
+    for(int i = 1; i <= ADS_FRAME_BYTES; i++){
         dataPacket[i] = SPI.transfer(0x00);
     }
 
     delayMicroseconds(tSDECODE);
     digitalWrite(CS_PIN, HIGH);
-    SPI.endTransaction(); 
-    delayMicroseconds(tSDECODE);  
+    SPI.endTransaction();
+    delayMicroseconds(tSDECODE);
+
+    // Channels the chip does not have (5-8 on the ADS1299-4) go out as zeros in the unchanged 27-byte layout
+    for(int i = ADS_FRAME_BYTES + 1; i <= ADS_PACKET_BYTES; i++){
+        dataPacket[i] = 0;
+    }
 }
 
 
