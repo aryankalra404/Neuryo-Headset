@@ -23,7 +23,7 @@ ERC, DRC with schematic parity and the netlist export were rerun with kicad-cli 
 - Order-time checks: stock, the C50 line, the placement preview, the Gerber viewer.
 - One judgement call for later: the input resistors for patient fault current (section 8).
 
-**Go / no-go: GO to order once the ADS1299 price is acceptable**, on these conditions:
+**Go / no-go: GO to order once the ADS1299 price is acceptable**, on these conditions. *6th pass (12 Dec): the price question is settled by fitting the 4-channel ADS1299-4PAGR (C2651574, $38.11) instead ([docs/channel-decision.md](../../docs/channel-decision.md), CHANGES 6th pass); the conditions below still apply:*
 1. Correct C50 in the JLCPCB quote to C14663 (100 nF).
 2. Re-quote from `bom-jlc.csv` (not from MPNs) and check in the cart that every line is in stock (all were on 9 Dec).
 3. Go through the placement preview, D6 first (section 9).
@@ -50,8 +50,8 @@ Legend:
 ## 2. Each change against its reason ([CHANGES.md](CHANGES.md))
 - [x] **Settled. Change 1 (SRB2).**
   - Netlist: SRB2 = C31.1, R27.2, U4.18; U4.17 (SRB1) is unconnected; J19.2/D5.5 are on their own net SRB2_HDR.
-  - Firmware: MISC1 0x00, CH1–7SET 0x68 (SRB2 closed), CH8SET 0x60.
-  - Bias and lead-off on the N inputs (BIAS_SENSN 0x7F, LOFF_SENSN 0xFF, LOFF_SENSP 0x81) are consistent with electrodes on the − pins. Confirm the lead-off flags at bring-up.
+  - Firmware: MISC1 0x00, CH1–7SET 0x68 (SRB2 closed), CH8SET 0x60. *6th pass, ADS1299-4 (default build): CH1–4SET 0x68 only.*
+  - Bias and lead-off on the N inputs (BIAS_SENSN 0x7F, LOFF_SENSN 0xFF, LOFF_SENSP 0x81) are consistent with electrodes on the − pins. *6th pass, ADS1299-4: 0x0F, 0x0F, 0x01.* Confirm the lead-off flags at bring-up.
   - *Source:* `review/netlist.net`; `main.cpp`; ADS1299 datasheet register map.
 - [x] **Settled. Change 2 (interlock): schematic, Q1 pinout and EN thresholds.**
   - Netlist: AEN = Q1.3 (D), R38.2, U1.8, U1.12, U3.3, TP9; VUSB = Q1.1 (G), R37, R39, XIAO 5V.
@@ -69,7 +69,7 @@ Legend:
   - The firmware now actually releases the lines (F13, see section 4), so this lasts microseconds, not 20 ms.
   - The plug-in edge: Q1 starts cutting the rails at VBUS ≈ 1–2.5 V, while USB_SENSE only reads high at VBUS ≈ 4.1 V. During that sub-millisecond rise the 330 Ω is the protection.
 - [x] **Settled. Change 4.** Netlist: ADS_START = R36 (10 k to GND) + U4.38; ADS_RESET = R30 (10 k to DVDD) + U4.36 + XIAO D10; PWDN R31 and CLKSEL R29 are 10 k to DVDD. The datasheet asks for mode pins "through ≥10-kΩ resistors" (SBAS499C, Unused Inputs and Outputs). The firmware pulses D10 open-drain for 10 µs, then sends RESET and START by command (F2, F9).
-- [ ] **Needs hardware. Change 5, does bias still work at 51 kΩ?** (The safety side is section 8.) **Measure:** record 60 s with the electrodes on, with BIAS on (CONFIG3 0xEE) and then off (PD_BIAS = 0, CONFIG3 0xEA). Compare the 50 Hz amplitude and the DC drift on channels 1–7. **Pass:** with bias on, 50 Hz is no higher and the drift no larger than with it off. Otherwise, run with it off as the reference author did.
+- [ ] **Needs hardware. Change 5, does bias still work at 51 kΩ?** (The safety side is section 8.) **Measure:** record 60 s with the electrodes on, with BIAS on (CONFIG3 0xEE) and then off (PD_BIAS = 0, CONFIG3 0xEA). Compare the 50 Hz amplitude and the DC drift on channels 1–4 (1–7 on the 8-channel chip; on the -4 the bias is derived from 4 inputs, so a little less loop gain, decision doc section 4). **Pass:** with bias on, 50 Hz is no higher and the drift no larger than with it off. Otherwise, run with it off as the reference author did.
 - [x] **Settled. ★ USB sense, the XIAO 5V pin voltage on USB.**
   - **There is no diode drop.** The XIAO's 5V header pin is the USB-C VBUS net itself. The Schottky (D2, LMBR4010BST5G) sits between VBUS and the module's VIN, and VBUS carries only 100 kΩ (R9) + 1 µF (C10) to GND.
   - So the 5V pin reads the host's VBUS: 4.4–5.25 V under the USB limits, giving 2.64–3.15 V on GPIO8 through 100 k / 150 k.
@@ -108,9 +108,9 @@ Legend:
 - [ ] **Needs hardware (print). No third mounting hole.** **Measure:** fit the board in the printed pod and press on the right-hand end (J1/SW1) with a finger, as when plugging the battery. **Pass:** the clip keeps the board seated with no visible lift.
 
 ## 4. Firmware ([firmware/](firmware/))
-- [x] **Settled. F1–F14 read.** Both environments build with 0 errors and 0 warnings (9 Dec, after F13/F14; [build-log.txt](firmware/build-log.txt)). Register values and timings were checked against the datasheet in the 11 Nov review. Nothing has run on hardware.
-- [x] **Settled. Electrode wiring for the user.** Electrodes go on the − pins of channels 1–7, so the sign is inverted. **The host app must flip the sign of channels 1–7** (not channel 8, which is differential ECG).
-- [ ] **Needs hardware. Gain and sample rate.** **Measure:** at gain 24 (±187.5 mV), each channel's DC offset on real electrodes (strip, pods, mastoid, eye pads) over 10 minutes. **Pass, keep gain 24:** every channel stays within ±150 mV (80 % of range). **Otherwise** switch to gain 12 at 250 SPS (CHnSET 0x58, CH8SET 0x50, CONFIG1 0x96) and make design note D29 and the firmware agree.
+- [x] **Settled. F1–F14 read.** Both environments build with 0 errors and 0 warnings (9 Dec, after F13/F14; [build-log.txt](firmware/build-log.txt)). *6th pass (F15): `ADS_CHANNELS` flag, 4 by default; all three environments (`xiao_esp32s3`, `_bench`, `_8ch`) build with 0 errors and 0 warnings (12 Dec).* Register values and timings were checked against the datasheet in the 11 Nov review. Nothing has run on hardware.
+- [x] **Settled. Electrode wiring for the user.** Electrodes go on the − pins of channels 1–7, so the sign is inverted. **The host app must flip the sign of channels 1–7** (not channel 8, which is differential ECG). *6th pass, ADS1299-4: flip channels 1–4 (ch 4 is now the eye); channels 5–8 arrive as zeros. Change the app's channel labels at the same time as the wiring (decision doc section 7).*
+- [ ] **Needs hardware. Gain and sample rate.** **Measure:** at gain 24 (±187.5 mV), each channel's DC offset on real electrodes (strip, pods, mastoid, eye pads) over 10 minutes. **Pass, keep gain 24:** every channel stays within ±150 mV (80 % of range). **Otherwise** switch to gain 12 at 250 SPS (CHnSET 0x58, on the 8-channel chip CH8SET 0x50, CONFIG1 0x96) and make design note D29 and the firmware agree.
 - [x] **Settled, fix made (F13). ★ USB interlock releases SCLK and MOSI?**
   - **It did not.** Arduino attaches SCLK/MOSI with `pinMatrixOutAttach` (ROM `gpio_matrix_out`). With `GPIO_FUNCn_OEN_SEL` = 0, its reset value, the pad's output enable comes from the SPI peripheral, so clearing `GPIO_ENABLE` only released CS.
   - The ISR now also writes `SIG_GPIO_OUT_IDX` (256) to the three pins' `OUT_SEL` registers, as ESP-IDF's `gpio_ll_output_disable()` does.
@@ -118,7 +118,8 @@ Legend:
 
 ## 5. Parts and assembly
 - [ ] **Open (order time). Stock and price.** All on JLCPCB "Extended":
-  - ADS1299IPAGR C476817: $206.85 pre-order at JLCPCB against TI's $90.77; waiting for the price to come down.
+  - ~~ADS1299IPAGR C476817: $206.85 pre-order at JLCPCB against TI's $90.77; waiting for the price to come down.~~ 12 Dec: $206.56 at JLCPCB; replaced (6th pass).
+  - **ADS1299-4PAGR C2651574: $38.11, 489 in stock at JLCPCB** (read by the parent session on 12 Dec 2026; 2 needed). Re-read price and stock in the cart before paying.
   - LM27762DSSR C473398, TPS7A2033PDBVR C2862740, TPD4E1B06DCKR C840093: part pages re-checked 9 Dec (MPN and package).
   - Stock of the parts the quote disagreed on, read on the JLCPCB part pages on 9 Dec, is in CHANGES S1. Read the rest in the cart.
 - [x] **Settled. Order from [bom-jlc.csv](review/fab-draft-do-not-order/bom-jlc.csv)**, 97 parts in 31 lines, every line with an MPN and an LCSC number.
@@ -155,10 +156,11 @@ Legend:
     - USB_SENSE (R40) 2.6–3.2 V;
     - AEN < 0.2 V;
     - AVDD, AVSS and DVDD below 0.1 V in magnitude within 100 ms.
-  - **Unplug. Pass:** the rails return and the status reads `ads=1 id=3E`.
+  - **Unplug. Pass:** the rails return and the status reads `ads=1` with the ID's low 5 bits 0x1C on the ADS1299-4 (the 8-channel chip reads `id=3E`).
 - [ ] **Needs hardware. Input-capacitor A/B (CHANGES "Not changed").**
   - Use 20 kΩ and 50 kΩ resistors as electrodes and about 5 kΩ for M1. Drive their common end with about 10 mVpp at 50 Hz and record the 50 Hz amplitude on channels 1–7.
   - Remove C15, C29, C27, C25, C23, C21 and C19 from one board and repeat.
+  - *6th pass, ADS1299-4:* only ch 1–4's + inputs join SRB2, so the reference sees C31 + C15, C29, C27, C25 (5 nF, not 8 nF). Record channels 1–4 and remove only C15, C29, C27 and C25.
   - **Pass (keep the removal):** 50 Hz is lower on every channel, both the 20 k and the 50 k ones.
 - [ ] **Needs hardware. DC offsets** on real electrodes: see section 4, "Gain and sample rate".
 - [ ] **Needs hardware. SW1 direction:** see section 3.

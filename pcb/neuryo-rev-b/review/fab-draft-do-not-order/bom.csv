@@ -114,5 +114,5 @@
 "TP6","TP","Low_Cost_EEG-import-fps:TP_SMD_2mm","1",""
 "U1","LM27762DSSR","Low_Cost_EEG-import-fps:FP-DSS0012B-MFG","1",""
 "U3","TPS7A2033PDBVR","Low_Cost_EEG-import-fps:FP-DBV0005A-MFG","1",""
-"U4","ADS1299IPAGR","Low_Cost_EEG-import-fps:PAG0064A_M","1",""
+"U4","ADS1299-4PAGR","Low_Cost_EEG-import-fps:PAG0064A_M","1",""
 "U6","XIAO ESP32-S3","Neuryo_RevB:XIAO-ESP32-S3-SMD","1",""

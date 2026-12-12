@@ -43585,7 +43585,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "ADS1299IPAGR"
+		(property "Value" "ADS1299-4PAGR"
 			(at 314.96 218.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43618,7 +43618,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Noise, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel"
+		(property "Description" "Low-Noise, 4-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel"
 			(at 314.96 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -43629,7 +43629,7 @@
 				)
 			)
 		)
-		(property "MPN" "Texas Instruments ADS1299IPAGR"
+		(property "MPN" "Texas Instruments ADS1299-4PAGR"
 			(at 314.96 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -43640,7 +43640,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C476817"
+		(property "LCSC" "C2651574"
 			(at 314.96 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -43759,7 +43759,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "# INPUT CHANNELS" "8"
+		(property "# INPUT CHANNELS" "4"
 			(at 309.372 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -43771,7 +43771,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNUMBER" "ADS1299IPAGR"
+		(property "PARTNUMBER" "ADS1299-4PAGR"
 			(at 309.372 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -45008,7 +45008,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "ADS1299IPAGR"
+		(property "Value" "ADS1299-4PAGR"
 			(at 320.04 345.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -45041,7 +45041,7 @@
 				)
 			)
 		)
-		(property "Description" "Low-Noise, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel"
+		(property "Description" "Low-Noise, 4-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel"
 			(at 320.04 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -45052,7 +45052,7 @@
 				)
 			)
 		)
-		(property "MPN" "Texas Instruments ADS1299IPAGR"
+		(property "MPN" "Texas Instruments ADS1299-4PAGR"
 			(at 320.04 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -45063,7 +45063,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C476817"
+		(property "LCSC" "C2651574"
 			(at 320.04 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -45182,7 +45182,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "# INPUT CHANNELS" "8"
+		(property "# INPUT CHANNELS" "4"
 			(at 314.452 306.07 0)
 			(hide yes)
 			(show_name no)
@@ -45194,7 +45194,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "PARTNUMBER" "ADS1299IPAGR"
+		(property "PARTNUMBER" "ADS1299-4PAGR"
 			(at 314.452 306.07 0)
 			(hide yes)
 			(show_name no)

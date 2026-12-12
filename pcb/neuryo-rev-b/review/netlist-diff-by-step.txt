@@ -202,3 +202,11 @@ pins of kept parts whose connections changed: 0
 parts removed: 
 parts added:   
 pins of kept parts whose connections changed: 0
+
+### 5th pass -> 6th pass (12 Dec 2026, U4 = ADS1299-4PAGR, docs/channel-decision.md)
+
+#### U4 fields (scripts/edit_6th.py)
+parts removed: 
+parts added:   
+pins of kept parts whose connections changed: 0
+  only U4's value, description and MPN / LCSC / PARTNUMBER / "# INPUT CHANNELS" fields differ in the netlist file

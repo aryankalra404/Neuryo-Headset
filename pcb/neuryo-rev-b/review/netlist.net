@@ -1,8 +1,8 @@
 (export
 	(version "E")
 	(design
-		(source "/Users/aryankalra/Downloads/pcb-work/p3/Neuryo_RevB.kicad_sch")
-		(date "2026-11-11T01:09:44")
+		(source "/Users/aryankalra/Desktop/Neuryo-Headset/.claude/worktrees/rev-b-4ch-fdbcb9/pcb/neuryo-rev-b/Neuryo_RevB.kicad_sch")
+		(date "2026-12-12T17:47:10")
 		(tool "Eeschema 10.0.8")
 		(textvar
 			(name "DRAWNBY") "Xavier Asghar")
@@ -16544,14 +16544,14 @@
 		)
 		(comp
 			(ref "U4")
-			(value "ADS1299IPAGR")
+			(value "ADS1299-4PAGR")
 			(footprint "Low_Cost_EEG-import-fps:PAG0064A_M")
-			(description "Low-Noise, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel")
+			(description "Low-Noise, 4-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel")
 			(fields
 				(field
-					(name "MPN") "Texas Instruments ADS1299IPAGR")
+					(name "MPN") "Texas Instruments ADS1299-4PAGR")
 				(field
-					(name "LCSC") "C476817")
+					(name "LCSC") "C2651574")
 				(field
 					(name "ARCHITECTURE") "Delta-Sigma")
 				(field
@@ -16572,9 +16572,9 @@
 				(field
 					(name "COMPONENTLINK3DESCRIPTION") "Package Specification")
 				(field
-					(name "# INPUT CHANNELS") "8")
+					(name "# INPUT CHANNELS") "4")
 				(field
-					(name "PARTNUMBER") "ADS1299IPAGR")
+					(name "PARTNUMBER") "ADS1299-4PAGR")
 				(field
 					(name "PACKAGEDESCRIPTION") "64-Pin Plastic Quad Flatpack, Body 10 x 10 mm, Pitch 0.5 mm")
 				(field
@@ -16626,7 +16626,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Low-Noise, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel")
+					(name "Description") "Low-Noise, 4-Channel, 24-Bit Analog Front-End for Biopotential Measurement, 16 KSPS, -40 to 85 degC, 64-Pin PQFP (PAG-64), RoHS, Tape and Reel")
 			)
 			(libsource
 				(lib "Altium Content Vault")
@@ -16635,11 +16635,11 @@
 			)
 			(property
 				(name "MPN")
-				(value "Texas Instruments ADS1299IPAGR")
+				(value "Texas Instruments ADS1299-4PAGR")
 			)
 			(property
 				(name "LCSC")
-				(value "C476817")
+				(value "C2651574")
 			)
 			(property
 				(name "ARCHITECTURE")
@@ -16679,11 +16679,11 @@
 			)
 			(property
 				(name "# INPUT CHANNELS")
-				(value "8")
+				(value "4")
 			)
 			(property
 				(name "PARTNUMBER")
-				(value "ADS1299IPAGR")
+				(value "ADS1299-4PAGR")
 			)
 			(property
 				(name "PACKAGEDESCRIPTION")

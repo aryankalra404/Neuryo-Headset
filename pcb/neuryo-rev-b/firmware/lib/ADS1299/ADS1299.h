@@ -12,6 +12,11 @@ Neuryo rev B changes (2026-11-08):
    setup() then uses the RESET command instead of the pin
  - release() returns SCLK, MOSI and CS to high-impedance inputs, for when the ADS1299 is unpowered (USB present)
  - RREG/WREG print only when ADS1299_VERBOSE is defined
+Neuryo rev B 6th pass (2026-12-12, docs/channel-decision.md):
+ - ADS_CHANNELS (build flag, default 4): 4 for the ADS1299-4PAGR fitted from the 6th pass on, 8 for the 8-channel
+   ADS1299IPAGR (PlatformIO env xiao_esp32s3_8ch; the 8-channel design is git tag rev-b-8ch). updateDataPacket()
+   reads 3 status bytes + 3 bytes per channel (15 for 4 channels, 27 for 8) and zero-fills the rest of the 27, so the
+   28-byte BLE packet and the receiving app stay unchanged
 */
 
 #ifndef ADS1299_h
@@ -20,6 +25,13 @@ Neuryo rev B changes (2026-11-08):
 #include <Arduino.h>
 #include <SPI.h>
 #include "ADS1299_Definitions.h"
+
+#ifndef ADS_CHANNELS
+#define ADS_CHANNELS 4
+#endif
+static_assert(ADS_CHANNELS == 4 || ADS_CHANNELS == 8, "ADS_CHANNELS must be 4 (ADS1299-4) or 8 (ADS1299)");
+#define ADS_FRAME_BYTES (3 + 3 * ADS_CHANNELS)   // status word + 24 bits per channel (SBAS499C, data format)
+#define ADS_PACKET_BYTES 27                      // status + 8 channels, as the BLE packet has always carried
 
 class ADS1299 {
 public:

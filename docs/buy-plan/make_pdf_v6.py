@@ -130,12 +130,12 @@ for c in ['Re-open each link the day you pay; pay if the price is within 15% of 
           'beside J1 pin 2. Check with a meter before plugging in: rev B has no reverse-polarity protection.',
           'TP4056 charges at a fixed 1 A, about 1 C for this cell: charge on a hard surface, never inside the pod. Charge between sessions (950 mAh lasts hours; a session is about 5 minutes).',
           'GY-MAX30102: check the I²C pull-ups go to 3.3 V, not 1.8 V, before wiring it to J6.',
-          'JLCPCB: upload the Gerbers, positions.csv and bom-jlc.csv for the real quote; the loading fee basis ("per system") and part count are estimates here. Recheck ADS1299 stock (367 on 9 Nov).',
+          'JLCPCB: upload the Gerbers, positions.csv and bom-jlc.csv for the real quote; the loading fee basis ("per system") and part count are estimates here. Recheck ADS1299-4 stock (489 on 12 Dec).',
           'Ask VIT purchase whether the JLCPCB and FRI orders can go through the institute import route; the ~10% duty is a plan assumption, not a quote.',
           'PN521: the harness range is not published. Measure it the day it arrives.']:
     story.append(P('• ' + c, BODY))
 story.append(P('Sources', H2))
-story.append(P('Opened 9 Nov 2026: seller pages linked in each row (Robu and Probots via their search results), FRI TDE-211, JLCPCB ADS1299IPAGR part page, '
+story.append(P('Opened 9 Nov 2026: seller pages linked in each row (Robu and Probots via their search results), FRI TDE-211, JLCPCB ADS1299IPAGR part page (12 Dec: ADS1299-4PAGR C2651574 instead), '
     '<link href="https://jlcpcb.com/help/article/pcb-assembly-price"><font color="#1f5fa8">JLCPCB assembly price</font></link> (Standard double-sided $51.12 setup, $16.42 stencil, '
     '$1.53 per component; Economic $8.18, $1.53, $3.07 per extended part). 7 Nov / 8 Nov rows: your v4.4 and v5.2 buy plans. Exchange rate: x-rates, 7 Nov.', NOTE))
 
