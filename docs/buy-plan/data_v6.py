@@ -1,4 +1,5 @@
 # Neuryo v6 buy plan data (9 Nov 2026; v6.2 wording 10 Nov: no carriage pins; v6.3 11 Nov: no Cz anywhere, D36, FRI 4 -> 3). price = INR incl. GST.
+# 12 Dec 2026: the EEG chip line is 2 x ADS1299-4PAGR (4-channel, docs/channel-decision.md); the PDF was not rebuilt (reportlab missing).
 # seen: '9 Nov' = read on the seller page on 9 Nov; '7 Nov' / '8 Nov' = read then (v4.4 / v5.2 plans, not re-read); 'est' = estimate.
 RATE_MID = 94.05            # x-rates, 7 Nov 2026 16:25 UTC (carried over)
 CARD = round(RATE_MID * 1.035, 2)   # ~3.5% card markup
@@ -61,7 +62,7 @@ jlc = [  # (line, usd, seen, link)
  ('Stencil, double-sided assembly', 16.42, '9 Nov', 'https://jlcpcb.com/help/article/pcb-assembly-price'),
  ('Component loading, about 29 SMT part types × $1.53', 44.37, 'est', 'https://jlcpcb.com/help/article/pcb-assembly-price'),
  ('SMT joints, about 1,040 × $0.0016', 1.66, 'est', 'https://jlcpcb.com/help/article/pcb-assembly-price'),
- ('ADS1299IPAGR × 2 at $70.817 (367 in stock)', 141.63, '9 Nov', 'https://jlcpcb.com/partdetail/TexasInstruments-ADS1299IPAGR/C476817'),
+ ('ADS1299-4PAGR × 2 at $38.11 (489 in stock), 4-channel (docs/channel-decision.md)', 76.22, '12 Dec', 'https://jlcpcb.com/parts/componentSearch?searchTxt=C2651574'),
  ('LM27762DSSR × 2, TPS7A2033PDBVR × 2, TPD4E1B06DCKR × 10', 6.64, '7 Nov', 'https://jlcpcb.com/parts/componentSearch?searchTxt=LM27762DSSR'),
  ('0.1 % thin-film resistors, C0G caps, other passives, Q1, SW1 (bom-jlc.csv)', 15.00, 'est', ''),
  ('Shipping to India', 15.00, 'est', ''),
